@@ -1,0 +1,19 @@
+{% assign accent = section.settings.accent %}
+<section id="vbs-mounting-{{ section.id }}" class="vbs-mounting">
+  <div class="vbs-mounting__copy"><p class="vbs-eyebrow">{{ section.settings.eyebrow | escape }}</p><h2>{{ section.settings.heading }}</h2><p>{{ section.settings.text }}</p><ul>{% for block in section.blocks %}<li {{ block.shopify_attributes }}>{{ block.settings.point | escape }}</li>{% endfor %}</ul></div>
+  <div class="vbs-mounting__image">{% if section.settings.image != blank %}{{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy' }}{% endif %}</div>
+</section>
+<style>
+#vbs-mounting-{{ section.id }}{display:grid;grid-template-columns:1fr 1fr;background:#111;color:#fff}
+#vbs-mounting-{{ section.id }} .vbs-mounting__copy{padding:clamp(32px,5vw,70px);align-self:center}
+#vbs-mounting-{{ section.id }} .vbs-mounting__image{min-height:360px}
+#vbs-mounting-{{ section.id }} img{width:100%;height:100%;object-fit:cover;display:block}
+#vbs-mounting-{{ section.id }} .vbs-eyebrow{color:{{ accent }};font-size:12px;font-weight:800;letter-spacing:.1em}
+#vbs-mounting-{{ section.id }} h2{font-size:clamp(30px,3.5vw,48px);line-height:1.05;margin:0}
+#vbs-mounting-{{ section.id }} p{color:#ccc;line-height:1.55}
+#vbs-mounting-{{ section.id }} ul{padding-left:18px;line-height:1.8}
+@media(max-width:749px){#vbs-mounting-{{ section.id }}{grid-template-columns:1fr}#vbs-mounting-{{ section.id }} .vbs-mounting__image{min-height:250px}#vbs-mounting-{{ section.id }} .vbs-mounting__copy{padding:34px 22px}}
+</style>
+{% schema %}
+{"name":"VBS Mounting","settings":[{"type":"image_picker","id":"image","label":"Mounting diagram/image"},{"type":"text","id":"eyebrow","label":"Eyebrow","default":"INSTALL WITH CONFIDENCE"},{"type":"text","id":"heading","label":"Heading","default":"Designed for a dedicated wall mount."},{"type":"textarea","id":"text","label":"Description","default":"A 12-inch drop-down design helps maintain full range of motion around common floor-level obstructions."},{"type":"color","id":"accent","label":"Accent","default":"#e21d2b"}],"blocks":[{"type":"point","name":"Mounting detail","settings":[{"type":"text","id":"point","label":"Text","default":"Dedicated 3x3 inch wall upright"}]}],"presets":[{"name":"VBS Mounting","blocks":[{"type":"point"},{"type":"point"},{"type":"point"}]}]}
+{% endschema %}
