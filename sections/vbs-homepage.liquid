@@ -1,0 +1,310 @@
+{% liquid
+  assign chosen_product = section.settings.product
+  assign hero_image = section.settings.hero_image
+%}
+
+<section id="vbs-home-{{ section.id }}" class="vbs-home">
+  <style>
+    #vbs-home-{{ section.id }}{--vbs-red:{{ section.settings.accent_color }};--vbs-black:#101112;--vbs-ink:#171819;--vbs-white:#fff;--vbs-gray:#f1f1ef;color:var(--vbs-ink);font-family:var(--font-body-family,sans-serif);overflow:hidden}
+    #vbs-home-{{ section.id }} *{box-sizing:border-box}
+    #vbs-home-{{ section.id }} .vbs-wrap{width:min(1440px,100% - 48px);margin:auto}
+    #vbs-home-{{ section.id }} .vbs-kicker{color:var(--vbs-red);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px}
+    #vbs-home-{{ section.id }} h1,#vbs-home-{{ section.id }} h2,#vbs-home-{{ section.id }} h3{margin:0;line-height:1.02;letter-spacing:-.035em;font-weight:850}
+    #vbs-home-{{ section.id }} h1{font-size:clamp(38px,5.2vw,76px)}
+    #vbs-home-{{ section.id }} h2{font-size:clamp(28px,3.3vw,48px)}
+    #vbs-home-{{ section.id }} p{line-height:1.5}
+    #vbs-home-{{ section.id }} .vbs-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--vbs-red);color:#fff;text-decoration:none;border:0;border-radius:7px;padding:14px 22px;font-weight:800;font-size:14px;cursor:pointer;transition:transform .2s,background .2s}
+    #vbs-home-{{ section.id }} .vbs-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    #vbs-home-{{ section.id }} .vbs-media{position:relative;overflow:hidden;background:linear-gradient(135deg,#d4d4d2,#777);border-radius:10px;min-height:150px}
+    #vbs-home-{{ section.id }} .vbs-media img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+    #vbs-home-{{ section.id }} .vbs-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#333;font-size:12px;font-weight:700;text-align:center;padding:15px}
+    #vbs-home-{{ section.id }} .vbs-hero{background:#101112;color:#fff}
+    #vbs-home-{{ section.id }} .vbs-hero-grid{display:grid;grid-template-columns:1.08fr .92fr;min-height:560px}
+    #vbs-home-{{ section.id }} .vbs-hero-photo{min-height:500px;border-radius:0;background:#292a2b}
+    #vbs-home-{{ section.id }} .vbs-hero-copy{padding:clamp(34px,5vw,78px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+    #vbs-home-{{ section.id }} .vbs-hero-copy h1 span{color:var(--vbs-red)}
+    #vbs-home-{{ section.id }} .vbs-hero-copy .vbs-lead{max-width:520px;color:#d2d2d2;font-size:17px;margin:20px 0}
+    #vbs-home-{{ section.id }} .vbs-trust{display:flex;flex-wrap:wrap;gap:20px;margin:6px 0 26px;color:#eee;font-size:12px;font-weight:700}
+    #vbs-home-{{ section.id }} .vbs-trust span:before{content:'✓';color:var(--vbs-red);font-size:18px;margin-right:8px}
+    #vbs-home-{{ section.id }} .vbs-strip{background:#202122;color:#fff;padding:14px 24px;display:flex;gap:10px;justify-content:center;overflow:hidden}
+    #vbs-home-{{ section.id }} .vbs-strip span{font-size:12px;font-weight:700;white-space:nowrap}
+    #vbs-home-{{ section.id }} .vbs-light{background:#f2f2f0;padding:clamp(38px,5vw,76px) 0}
+    #vbs-home-{{ section.id }} .vbs-dark{background:#111213;color:#fff;padding:clamp(38px,5vw,76px) 0}
+    #vbs-home-{{ section.id }} .vbs-split{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
+    #vbs-home-{{ section.id }} .vbs-copy p{max-width:440px;margin:14px 0 22px}
+    #vbs-home-{{ section.id }} .vbs-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    #vbs-home-{{ section.id }} .vbs-card{background:#252627;border:1px solid #38393a;border-radius:10px;overflow:hidden;color:#fff}
+    #vbs-home-{{ section.id }} .vbs-card .vbs-media{height:210px;border-radius:0}
+    #vbs-home-{{ section.id }} .vbs-card-copy{padding:15px}
+    #vbs-home-{{ section.id }} .vbs-card h3{font-size:17px;letter-spacing:-.02em}
+    #vbs-home-{{ section.id }} .vbs-card p{font-size:12px;color:#c9c9c9;margin:7px 0 0}
+    #vbs-home-{{ section.id }} .vbs-statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+    #vbs-home-{{ section.id }} .vbs-stat{border-left:1px solid #c8c8c8;padding:8px 14px;text-align:center}
+    #vbs-home-{{ section.id }} .vbs-stat strong{display:block;color:var(--vbs-red);font-size:clamp(30px,4vw,54px);line-height:1}
+    #vbs-home-{{ section.id }} .vbs-stat b{display:block;font-size:16px;margin:7px 0}
+    #vbs-home-{{ section.id }} .vbs-stat small{font-size:11px}
+    #vbs-home-{{ section.id }} .vbs-feature-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
+    #vbs-home-{{ section.id }} .vbs-feature-photo{height:360px}
+    #vbs-home-{{ section.id }} .vbs-checks{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+    #vbs-home-{{ section.id }} .vbs-checks span{font-weight:750;font-size:14px}
+    #vbs-home-{{ section.id }} .vbs-checks span:before{content:'✓';color:var(--vbs-red);font-size:20px;margin-right:9px}
+    #vbs-home-{{ section.id }} .vbs-feature-band{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
+    #vbs-home-{{ section.id }} .vbs-band-photo{min-height:380px;border-radius:0}
+    #vbs-home-{{ section.id }} .vbs-band-copy{padding:clamp(28px,5vw,70px);background:#151617;color:#fff;display:flex;flex-direction:column;justify-content:center}
+    #vbs-home-{{ section.id }} .vbs-mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+    #vbs-home-{{ section.id }} .vbs-mini .vbs-media{height:115px}
+    #vbs-home-{{ section.id }} .vbs-mini b{display:block;font-size:13px;margin-top:8px}
+    #vbs-home-{{ section.id }} .vbs-adjust{display:grid;grid-template-columns:.7fr 1.3fr;gap:30px;align-items:center}
+    #vbs-home-{{ section.id }} .vbs-adjust .vbs-media{height:280px}
+    #vbs-home-{{ section.id }} .vbs-footprint{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center}
+    #vbs-home-{{ section.id }} .vbs-mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    #vbs-home-{{ section.id }} .vbs-mode .vbs-media{height:270px}
+    #vbs-home-{{ section.id }} .vbs-mounts{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+    #vbs-home-{{ section.id }} .vbs-mount-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+    #vbs-home-{{ section.id }} .vbs-mount-cards .vbs-media{height:130px}
+    #vbs-home-{{ section.id }} .vbs-spec-photo{height:250px}
+    #vbs-home-{{ section.id }} .vbs-cta{background:#111;color:#fff;position:relative;min-height:390px;display:grid;place-items:center;text-align:center;padding:60px 24px}
+    #vbs-home-{{ section.id }} .vbs-cta-bg{position:absolute;inset:0;opacity:.38;border-radius:0}
+    #vbs-home-{{ section.id }} .vbs-cta-content{position:relative;z-index:1}
+    #vbs-home-{{ section.id }} .vbs-cta h2{font-size:clamp(34px,4.5vw,60px)}
+    #vbs-home-{{ section.id }} .vbs-cta p{color:#ddd;margin:12px 0 22px}
+    #vbs-home-{{ section.id }} .vbs-disclaimer{font-size:10px;color:#777;margin-top:14px}
+    @media(max-width:749px){
+      #vbs-home-{{ section.id }} .vbs-wrap{width:calc(100% - 32px)}
+      #vbs-home-{{ section.id }} .vbs-hero-grid,#vbs-home-{{ section.id }} .vbs-split,#vbs-home-{{ section.id }} .vbs-feature-grid,#vbs-home-{{ section.id }} .vbs-feature-band,#vbs-home-{{ section.id }} .vbs-adjust,#vbs-home-{{ section.id }} .vbs-footprint,#vbs-home-{{ section.id }} .vbs-mounts{grid-template-columns:1fr}
+      #vbs-home-{{ section.id }} .vbs-hero-grid{min-height:0}
+      #vbs-home-{{ section.id }} .vbs-hero-photo{min-height:300px}
+      #vbs-home-{{ section.id }} .vbs-hero-copy{padding:34px 24px 42px}
+      #vbs-home-{{ section.id }} .vbs-hero-copy .vbs-lead{font-size:15px}
+      #vbs-home-{{ section.id }} .vbs-cards{grid-template-columns:1fr 1fr}
+      #vbs-home-{{ section.id }} .vbs-cards .vbs-card:last-child{grid-column:1/-1}
+      #vbs-home-{{ section.id }} .vbs-card .vbs-media{height:160px}
+      #vbs-home-{{ section.id }} .vbs-feature-photo{height:260px}
+      #vbs-home-{{ section.id }} .vbs-band-photo{min-height:250px}
+      #vbs-home-{{ section.id }} .vbs-mini-grid{grid-template-columns:1fr 1fr}
+      #vbs-home-{{ section.id }} .vbs-mini .vbs-media{height:130px}
+      #vbs-home-{{ section.id }} .vbs-mode-grid{grid-template-columns:1fr}
+      #vbs-home-{{ section.id }} .vbs-mode .vbs-media{height:220px}
+      #vbs-home-{{ section.id }} .vbs-mount-cards{grid-template-columns:1fr 1fr}
+      #vbs-home-{{ section.id }} .vbs-mount-cards .vbs-media{height:110px}
+      #vbs-home-{{ section.id }} .vbs-spec-photo{height:210px}
+      #vbs-home-{{ section.id }} .vbs-statgrid{gap:6px}
+      #vbs-home-{{ section.id }} .vbs-checks{grid-template-columns:1fr 1fr}
+    }
+  </style>
+
+  <div class="vbs-hero">
+    <div class="vbs-hero-grid">
+      <div class="vbs-media vbs-hero-photo">
+        {% if hero_image != blank %}{{ hero_image | image_url: width: 1800 | image_tag: widths: '600,900,1200,1800', sizes: '100vw', fetchpriority: 'high' }}{% else %}<div class="vbs-placeholder">Select the main VBS training image in Theme Editor</div>{% endif %}
+      </div>
+      <div class="vbs-hero-copy">
+        <p class="vbs-kicker">{{ section.settings.hero_kicker | escape }}</p>
+        <h1>{{ section.settings.hero_title }} <span>{{ section.settings.hero_highlight }}</span></h1>
+        <p class="vbs-lead">{{ section.settings.hero_text }}</p>
+        <div class="vbs-trust"><span>{{ section.settings.trust_one }}</span><span>{{ section.settings.trust_two }}</span><span>{{ section.settings.trust_three }}</span></div>
+        {% if chosen_product != blank %}
+          {% form 'product', chosen_product, id: 'vbs-product-form-' | append: section.id %}
+            <input type="hidden" name="id" value="{{ chosen_product.selected_or_first_available_variant.id }}">
+            <button class="vbs-btn" type="submit" name="add" {% unless chosen_product.selected_or_first_available_variant.available %}disabled{% endunless %}>{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></button>
+          {% endform %}
+        {% else %}
+          <a class="vbs-btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="vbs-strip"><span>✓ Built to Last</span><span>•</span><span>✓ Fast Shipping</span><span>•</span><span>✓ Expert Support</span><span>•</span><span>✓ Secure Checkout</span></div>
+  </div>
+
+  <div class="vbs-light"><div class="vbs-wrap vbs-split">
+    <div class="vbs-copy"><p class="vbs-kicker">{{ section.settings.benefit_kicker }}</p><h2>{{ section.settings.benefit_title }}</h2><p>{{ section.settings.benefit_text }}</p><a class="vbs-btn" href="{{ section.settings.benefit_link | default: '#vbs-research-' | append: section.id }}">See the Research →</a></div>
+    <div>
+      <div class="vbs-cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="vbs-card"><div class="vbs-media">{% if section.settings.benefit_image_one != blank %}{{ section.settings.benefit_image_one | image_url: width: 700 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Barbell back squat image</div>{% endif %}</div><div class="vbs-card-copy"><h3>Barbell Back Squat</h3></div></div>
+        <div class="vbs-card"><div class="vbs-media">{% if section.settings.benefit_image_two != blank %}{{ section.settings.benefit_image_two | image_url: width: 700 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Belt squat image</div>{% endif %}</div><div class="vbs-card-copy"><h3>Belt Squat</h3></div></div>
+      </div>
+      <div class="vbs-statgrid" id="vbs-research-{{ section.id }}"><div class="vbs-stat"><strong>{{ section.settings.stat_one }}</strong><b>{{ section.settings.stat_one_label }}</b><small>{{ section.settings.stat_one_note }}</small></div><div class="vbs-stat"><strong>{{ section.settings.stat_two }}</strong><b>{{ section.settings.stat_two_label }}</b><small>{{ section.settings.stat_two_note }}</small></div></div>
+    </div>
+  </div></div>
+
+  <div class="vbs-dark"><div class="vbs-wrap vbs-split">
+    <div class="vbs-copy"><p class="vbs-kicker">{{ section.settings.design_kicker }}</p><h2>{{ section.settings.design_title }}</h2><p>{{ section.settings.design_text }}</p><a class="vbs-btn" href="{{ section.settings.design_link | default: '#vbs-modes-' | append: section.id }}">View Study Details →</a></div>
+    <div class="vbs-cards">
+      {% for i in (1..3) %}
+        {% capture image_key %}design_image_{{ i }}{% endcapture %}{% capture title_key %}design_title_{{ i }}{% endcapture %}{% capture text_key %}design_text_{{ i }}{% endcapture %}
+        {% assign card_image = section.settings[image_key] %}
+        <div class="vbs-card"><div class="vbs-media">{% if card_image != blank %}{{ card_image | image_url: width: 700 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Equipment comparison image {{ i }}</div>{% endif %}</div><div class="vbs-card-copy"><h3>{{ section.settings[title_key] }}</h3><p>{{ section.settings[text_key] }}</p></div></div>
+      {% endfor %}
+    </div>
+  </div></div>
+
+  <div class="vbs-light"><div class="vbs-wrap vbs-feature-grid">
+    <div class="vbs-copy"><p class="vbs-kicker">{{ section.settings.vertical_kicker }}</p><h2>{{ section.settings.vertical_title }}</h2><p>{{ section.settings.vertical_text }}</p><a class="vbs-btn" href="{{ section.settings.vertical_link | default: routes.all_products_collection_url }}">Learn More →</a></div>
+    <div class="vbs-media vbs-feature-photo">{% if section.settings.vertical_image != blank %}{{ section.settings.vertical_image | image_url: width: 1200 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Vertical movement product image</div>{% endif %}</div>
+    <div class="vbs-checks"><span>{{ section.settings.check_one }}</span><span>{{ section.settings.check_two }}</span><span>{{ section.settings.check_three }}</span><span>{{ section.settings.check_four }}</span></div>
+  </div></div>
+
+  <div class="vbs-feature-band">
+    <div class="vbs-media vbs-band-photo">{% if section.settings.detail_image != blank %}{{ section.settings.detail_image | image_url: width: 1200 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Close-up VBS equipment photo</div>{% endif %}</div>
+    <div class="vbs-band-copy"><p class="vbs-kicker">{{ section.settings.detail_kicker }}</p><h2>{{ section.settings.detail_title }}</h2><p>{{ section.settings.detail_text }}</p>
+      <div class="vbs-mini-grid">
+        {% for i in (1..4) %}
+          {% capture image_key %}detail_card_image_{{ i }}{% endcapture %}{% capture title_key %}detail_card_title_{{ i }}{% endcapture %}
+          {% assign card_image = section.settings[image_key] %}
+          <div class="vbs-mini"><div class="vbs-media">{% if card_image != blank %}{{ card_image | image_url: width: 500 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Feature {{ i }}</div>{% endif %}</div><b>{{ section.settings[title_key] }}</b></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="vbs-light"><div class="vbs-wrap vbs-adjust">
+    <div class="vbs-copy"><p class="vbs-kicker">{{ section.settings.handle_kicker }}</p><h2>{{ section.settings.handle_title }}</h2><p>{{ section.settings.handle_text }}</p></div>
+    <div class="vbs-media">{% if section.settings.handle_image != blank %}{{ section.settings.handle_image | image_url: width: 1200 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Adjustable handle diagram</div>{% endif %}</div>
+  </div></div>
+
+  <div class="vbs-dark"><div class="vbs-wrap vbs-footprint">
+    <div class="vbs-copy"><p class="vbs-kicker">{{ section.settings.footprint_kicker }}</p><h2>{{ section.settings.footprint_title }}</h2><p>{{ section.settings.footprint_text }}</p><a class="vbs-btn" href="{{ section.settings.footprint_link | default: routes.all_products_collection_url }}">See Size Comparison →</a></div>
+    <div class="vbs-cards">
+      {% for i in (1..3) %}
+        {% capture image_key %}foot_image_{{ i }}{% endcapture %}{% capture title_key %}foot_title_{{ i }}{% endcapture %}{% capture size_key %}foot_size_{{ i }}{% endcapture %}
+        {% assign card_image = section.settings[image_key] %}
+        <div class="vbs-card"><div class="vbs-card-copy"><h3>{{ section.settings[title_key] }}</h3></div><div class="vbs-media">{% if card_image != blank %}{{ card_image | image_url: width: 650 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Footprint image {{ i }}</div>{% endif %}</div><div class="vbs-card-copy"><h3>{{ section.settings[size_key] }}</h3></div></div>
+      {% endfor %}
+    </div>
+  </div></div>
+
+  <div class="vbs-light" id="vbs-modes-{{ section.id }}"><div class="vbs-wrap vbs-split">
+    <div class="vbs-copy"><p class="vbs-kicker">{{ section.settings.mode_kicker }}</p><h2>{{ section.settings.mode_title }}</h2><p>{{ section.settings.mode_text }}</p><a class="vbs-btn" href="{{ section.settings.mode_link | default: routes.all_products_collection_url }}">See Both Modes →</a></div>
+    <div class="vbs-mode-grid">
+      <div class="vbs-mode"><div class="vbs-media">{% if section.settings.mode_image_one != blank %}{{ section.settings.mode_image_one | image_url: width: 800 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Locked movement image</div>{% endif %}</div><h3>Locked — Vertical Movement</h3></div>
+      <div class="vbs-mode"><div class="vbs-media">{% if section.settings.mode_image_two != blank %}{{ section.settings.mode_image_two | image_url: width: 800 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Unlocked movement image</div>{% endif %}</div><h3>Unlocked — Vertical + Fore/Aft</h3></div>
+    </div>
+  </div></div>
+
+  <div class="vbs-light"><div class="vbs-wrap vbs-mounts">
+    <div class="vbs-copy"><p class="vbs-kicker">{{ section.settings.mount_kicker }}</p><h2>{{ section.settings.mount_title }}</h2><p>{{ section.settings.mount_text }}</p><div class="vbs-mount-cards">
+      {% for i in (1..3) %}
+        {% capture image_key %}mount_image_{{ i }}{% endcapture %}{% capture title_key %}mount_title_{{ i }}{% endcapture %}{% assign card_image = section.settings[image_key] %}
+        <div><div class="vbs-media">{% if card_image != blank %}{{ card_image | image_url: width: 500 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Mount {{ i }}</div>{% endif %}</div><b>{{ section.settings[title_key] }}</b></div>
+      {% endfor %}
+    </div></div>
+    <div class="vbs-copy"><p class="vbs-kicker">{{ section.settings.spec_kicker }}</p><h2>{{ section.settings.spec_title }}</h2><p>{{ section.settings.spec_text }}</p><div class="vbs-media vbs-spec-photo">{% if section.settings.spec_image != blank %}{{ section.settings.spec_image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Fit guide and dimensions image</div>{% endif %}</div></div>
+  </div></div>
+
+  <div class="vbs-cta">
+    <div class="vbs-media vbs-cta-bg">{% if section.settings.cta_image != blank %}{{ section.settings.cta_image | image_url: width: 1800 | image_tag: loading: 'lazy' }}{% endif %}</div>
+    <div class="vbs-cta-content"><p class="vbs-kicker">{{ section.settings.cta_kicker }}</p><h2>{{ section.settings.cta_title }}</h2><p>{{ section.settings.cta_text }}</p>
+      {% if chosen_product != blank %}<a class="vbs-btn" href="{{ chosen_product.url }}">Shop VBS →</a>{% else %}<a class="vbs-btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">Shop VBS →</a>{% endif %}
+      <div class="vbs-trust" style="justify-content:center;margin-top:22px"><span>Fast Shipping</span><span>Expert Support</span><span>Secure Checkout</span></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VBS Homepage",
+  "tag": "section",
+  "class": "section-vbs-homepage",
+  "settings": [
+    {"type":"color","id":"accent_color","label":"Accent colour","default":"#e52b2f"},
+    {"type":"product","id":"product","label":"VBS product for cart button"},
+    {"type":"image_picker","id":"hero_image","label":"Hero product image"},
+    {"type":"text","id":"hero_kicker","label":"Hero eyebrow","default":"Vertical Belt Squat System (VBS)"},
+    {"type":"text","id":"hero_title","label":"Hero heading","default":"Vertical belt squat."},
+    {"type":"text","id":"hero_highlight","label":"Hero red heading","default":"Two ways to move."},
+    {"type":"textarea","id":"hero_text","label":"Hero description","default":"Train with strict vertical travel or unlock the carriage for controlled fore-and-aft movement. Fold away when you're done."},
+    {"type":"text","id":"trust_one","label":"Trust point one","default":"Built to Last"},
+    {"type":"text","id":"trust_two","label":"Trust point two","default":"Fast Shipping"},
+    {"type":"text","id":"trust_three","label":"Trust point three","default":"Expert Support"},
+    {"type":"text","id":"button_label","label":"Cart button label","default":"Add to Cart"},
+    {"type":"url","id":"button_link","label":"Fallback button link"},
+    {"type":"text","id":"benefit_kicker","label":"Benefits eyebrow","default":"Why belt squats?"},
+    {"type":"text","id":"benefit_title","label":"Benefits heading","default":"Build Stronger Legs. Put Less Demand on Your Lower Back."},
+    {"type":"textarea","id":"benefit_text","label":"Benefits text","default":"Train your lower body with resistance applied through the hips rather than loading a barbell across your shoulders."},
+    {"type":"url","id":"benefit_link","label":"Benefits link"},
+    {"type":"image_picker","id":"benefit_image_one","label":"Barbell squat image"},
+    {"type":"image_picker","id":"benefit_image_two","label":"Belt squat image"},
+    {"type":"text","id":"stat_one","label":"Statistic one","default":"45.4%"},
+    {"type":"text","id":"stat_one_label","label":"Statistic one title","default":"Lower Lumbar Erector Muscle Activity"},
+    {"type":"text","id":"stat_one_note","label":"Statistic one note","default":"Integrated activity"},
+    {"type":"text","id":"stat_two","label":"Statistic two","default":"52%"},
+    {"type":"text","id":"stat_two_label","label":"Statistic two title","default":"Lower Peak Lumbar Erector Muscle Activation"},
+    {"type":"text","id":"stat_two_note","label":"Statistic two note","default":"Compared with parallel barbell back squat"},
+    {"type":"text","id":"design_kicker","label":"Design eyebrow","default":"Not all belt squats are the same"},
+    {"type":"text","id":"design_title","label":"Design heading","default":"Different Designs. Different Results."},
+    {"type":"textarea","id":"design_text","label":"Design text","default":"Compare vertical and lever-style belt squat designs and their training characteristics."},
+    {"type":"url","id":"design_link","label":"Design link"},
+    {"type":"image_picker","id":"design_image_1","label":"Design card image one"},
+    {"type":"text","id":"design_title_1","label":"Design card title one","default":"SquatMax-MD"},
+    {"type":"text","id":"design_text_1","label":"Design card note one","default":"Vertical"},
+    {"type":"image_picker","id":"design_image_2","label":"Design card image two"},
+    {"type":"text","id":"design_title_2","label":"Design card title two","default":"Pit Shark"},
+    {"type":"text","id":"design_text_2","label":"Design card note two","default":"Lever style"},
+    {"type":"image_picker","id":"design_image_3","label":"Design card image three"},
+    {"type":"text","id":"design_title_3","label":"Design card title three","default":"Monster Rhino"},
+    {"type":"text","id":"design_text_3","label":"Design card note three","default":"Lever style"},
+    {"type":"text","id":"vertical_kicker","label":"Vertical eyebrow","default":"Why vertical belt squats?"},
+    {"type":"text","id":"vertical_title","label":"Vertical heading","default":"A Smarter Approach to Belt Squat Training."},
+    {"type":"textarea","id":"vertical_text","label":"Vertical text","default":"The vertical design keeps the load in a straight path, saving space and delivering a more natural movement."},
+    {"type":"url","id":"vertical_link","label":"Vertical link"},
+    {"type":"image_picker","id":"vertical_image","label":"Vertical feature image"},
+    {"type":"text","id":"check_one","label":"Feature check one","default":"Vertical Load Path"},
+    {"type":"text","id":"check_two","label":"Feature check two","default":"Natural Movement"},
+    {"type":"text","id":"check_three","label":"Feature check three","default":"Compact Footprint"},
+    {"type":"text","id":"check_four","label":"Feature check four","default":"Easy Plate Loading"},
+    {"type":"image_picker","id":"detail_image","label":"VBS detail background image"},
+    {"type":"text","id":"detail_kicker","label":"Detail eyebrow","default":"Why Bulletproof VBS?"},
+    {"type":"text","id":"detail_title","label":"Detail heading","default":"Not Just a Vertical Belt Squat. A Better-Thought-Out System."},
+    {"type":"textarea","id":"detail_text","label":"Detail description","default":"Purposeful details make setup, loading and training easier."},
+    {"type":"image_picker","id":"detail_card_image_1","label":"Detail image one"},
+    {"type":"text","id":"detail_card_title_1","label":"Detail title one","default":"01. Easier Front Loading"},
+    {"type":"image_picker","id":"detail_card_image_2","label":"Detail image two"},
+    {"type":"text","id":"detail_card_title_2","label":"Detail title two","default":"02. Close-Stance Training"},
+    {"type":"image_picker","id":"detail_card_image_3","label":"Detail image three"},
+    {"type":"text","id":"detail_card_title_3","label":"Detail title three","default":"03. Horizontal Bearing System"},
+    {"type":"image_picker","id":"detail_card_image_4","label":"Detail image four"},
+    {"type":"text","id":"detail_card_title_4","label":"Detail title four","default":"04. Fully Adjustable Handles"},
+    {"type":"text","id":"handle_kicker","label":"Handle eyebrow","default":"Fully adjustable handles"},
+    {"type":"text","id":"handle_title","label":"Handle heading","default":"Dial In Your Perfect Position."},
+    {"type":"textarea","id":"handle_text","label":"Handle description","default":"Adjust handles up, down, in and out for the ideal training position."},
+    {"type":"image_picker","id":"handle_image","label":"Handle adjustment diagram"},
+    {"type":"text","id":"footprint_kicker","label":"Footprint eyebrow","default":"Big training. Less space."},
+    {"type":"text","id":"footprint_title","label":"Footprint heading","default":"Compare the Footprint."},
+    {"type":"textarea","id":"footprint_text","label":"Footprint description","default":"Get the same serious training with a fraction of the space."},
+    {"type":"url","id":"footprint_link","label":"Footprint link"},
+    {"type":"image_picker","id":"foot_image_1","label":"Footprint image one"},
+    {"type":"text","id":"foot_title_1","label":"Footprint title one","default":"Traditional Belt Squat"},
+    {"type":"text","id":"foot_size_1","label":"Footprint size one","default":"~ 15+ sq ft"},
+    {"type":"image_picker","id":"foot_image_2","label":"Footprint image two"},
+    {"type":"text","id":"foot_title_2","label":"Footprint title two","default":"VBS (Operating)"},
+    {"type":"text","id":"foot_size_2","label":"Footprint size two","default":"~ 6–8 sq ft"},
+    {"type":"image_picker","id":"foot_image_3","label":"Footprint image three"},
+    {"type":"text","id":"foot_title_3","label":"Footprint title three","default":"VBS (Stored)"},
+    {"type":"text","id":"foot_size_3","label":"Footprint size three","default":"~ 2–3 sq ft"},
+    {"type":"text","id":"mode_kicker","label":"Modes eyebrow","default":"VBS modes"},
+    {"type":"text","id":"mode_title","label":"Modes heading","default":"Locked vs Unlocked."},
+    {"type":"textarea","id":"mode_text","label":"Modes description","default":"Choose vertical-only movement or unlock for controlled fore-and-aft articulation."},
+    {"type":"url","id":"mode_link","label":"Modes link"},
+    {"type":"image_picker","id":"mode_image_one","label":"Locked mode image"},
+    {"type":"image_picker","id":"mode_image_two","label":"Unlocked mode image"},
+    {"type":"text","id":"mount_kicker","label":"Mount eyebrow","default":"Choose your mount"},
+    {"type":"text","id":"mount_title","label":"Mount heading","default":"Three Mount Options."},
+    {"type":"textarea","id":"mount_text","label":"Mount description","default":"Find the right setup for your space."},
+    {"type":"image_picker","id":"mount_image_1","label":"Mount image one"},
+    {"type":"text","id":"mount_title_1","label":"Mount title one","default":"01. Wall Upright (Included)"},
+    {"type":"image_picker","id":"mount_image_2","label":"Mount image two"},
+    {"type":"text","id":"mount_title_2","label":"Mount title two","default":"02. Rack/3-Post Compatible"},
+    {"type":"image_picker","id":"mount_image_3","label":"Mount image three"},
+    {"type":"text","id":"mount_title_3","label":"Mount title three","default":"03. Solo Stand Deluxe"},
+    {"type":"text","id":"spec_kicker","label":"Specs eyebrow","default":"Fit guide & specifications"},
+    {"type":"text","id":"spec_title","label":"Specs heading","default":"Know Your Fit."},
+    {"type":"textarea","id":"spec_text","label":"Specs description","default":"Get detailed dimensions, compatibility and specs before you buy."},
+    {"type":"image_picker","id":"spec_image","label":"Specifications image"},
+    {"type":"image_picker","id":"cta_image","label":"Final banner background"},
+    {"type":"text","id":"cta_kicker","label":"Final eyebrow","default":"Bulletproof Fitness Equipment"},
+    {"type":"text","id":"cta_title","label":"Final heading","default":"Train Harder. Fold Away."},
+    {"type":"text","id":"cta_text","label":"Final description","default":"The Vertical Belt Squat System (VBS)"}
+  ],
+  "presets":[{"name":"VBS Homepage"}]
+}
+{% endschema %}
