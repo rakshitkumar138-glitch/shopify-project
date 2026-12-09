@@ -129,7 +129,8 @@
         <p class="vbs-lead">{{ section.settings.hero_text }}</p>
         <div class="vbs-trust"><span>{{ section.settings.trust_one }}</span><span>{{ section.settings.trust_two }}</span><span>{{ section.settings.trust_three }}</span></div>
         {% if chosen_product != blank %}
-          {% form 'product', chosen_product, id: 'vbs-product-form-' | append: section.id %}
+          {% assign product_form_id = 'vbs-product-form-' | append: section.id %}
+          {% form 'product', chosen_product, id: product_form_id %}
             <input type="hidden" name="id" value="{{ chosen_product.selected_or_first_available_variant.id }}">
             <button class="vbs-btn" type="submit" name="add" {% unless chosen_product.selected_or_first_available_variant.available %}disabled{% endunless %}>{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></button>
           {% endform %}
