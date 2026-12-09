@@ -69,8 +69,33 @@
     #vbs-home-{{ section.id }} .vbs-cta h2{font-size:clamp(34px,4.5vw,60px)}
     #vbs-home-{{ section.id }} .vbs-cta p{color:#ddd;margin:12px 0 22px}
     #vbs-home-{{ section.id }} .vbs-disclaimer{font-size:10px;color:#777;margin-top:14px}
+    #vbs-home-{{ section.id }} .vbs-benefit-layout{display:grid;grid-template-columns:.78fr 1.12fr .72fr;gap:22px;align-items:center;width:min(1500px,100% - 48px)}
+    #vbs-home-{{ section.id }} .vbs-benefit-comparison .vbs-card .vbs-media{height:210px}
+    #vbs-home-{{ section.id }} .vbs-benefit-comparison .vbs-card-copy{padding:12px}
+    #vbs-home-{{ section.id }} .vbs-benefit-comparison .vbs-card h3{font-size:14px}
+    #vbs-home-{{ section.id }} .vbs-statgrid{grid-template-columns:1fr 1fr;gap:0;margin-top:0}
+    #vbs-home-{{ section.id }} .vbs-stat{padding:10px 8px}
+    #vbs-home-{{ section.id }} .vbs-stat strong{font-size:clamp(28px,3.8vw,52px)}
+    #vbs-home-{{ section.id }} .vbs-feature-grid{grid-template-columns:.82fr 1.18fr}
+    #vbs-home-{{ section.id }} .vbs-feature-visual{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:center}
+    #vbs-home-{{ section.id }} .vbs-feature-visual .vbs-feature-photo{height:320px}
+    #vbs-home-{{ section.id }} .vbs-feature-visual .vbs-checks{grid-template-columns:1fr;gap:15px;margin:0}
+    #vbs-home-{{ section.id }} .vbs-cta-bg img{object-position:center}
+    #vbs-home-{{ section.id }} .vbs-cta-content{max-width:760px}
+    @media(max-width:989px){
+      #vbs-home-{{ section.id }} .vbs-benefit-layout{grid-template-columns:1fr 1.2fr}
+      #vbs-home-{{ section.id }} .vbs-statgrid{grid-column:1/-1;margin-top:16px}
+      #vbs-home-{{ section.id }} .vbs-stat{border-left:0;border-top:1px solid #c8c8c8}
+      #vbs-home-{{ section.id }} .vbs-feature-visual{grid-template-columns:1fr}
+      #vbs-home-{{ section.id }} .vbs-feature-visual .vbs-checks{grid-template-columns:repeat(2,1fr)}
+    }
     @media(max-width:749px){
-      #vbs-home-{{ section.id }} .vbs-wrap{width:calc(100% - 32px)}
+      #vbs-home-{{ section.id }} .vbs-wrap,#vbs-home-{{ section.id }} .vbs-benefit-layout{width:calc(100% - 32px)}
+      #vbs-home-{{ section.id }} .vbs-benefit-layout{grid-template-columns:1fr;gap:22px}
+      #vbs-home-{{ section.id }} .vbs-benefit-comparison .vbs-card .vbs-media{height:150px}
+      #vbs-home-{{ section.id }} .vbs-statgrid{grid-column:auto;margin-top:0}
+      #vbs-home-{{ section.id }} .vbs-feature-visual{grid-template-columns:1fr}
+      #vbs-home-{{ section.id }} .vbs-feature-visual .vbs-checks{grid-template-columns:1fr 1fr}
       #vbs-home-{{ section.id }} .vbs-hero-grid,#vbs-home-{{ section.id }} .vbs-split,#vbs-home-{{ section.id }} .vbs-feature-grid,#vbs-home-{{ section.id }} .vbs-feature-band,#vbs-home-{{ section.id }} .vbs-adjust,#vbs-home-{{ section.id }} .vbs-footprint,#vbs-home-{{ section.id }} .vbs-mounts{grid-template-columns:1fr}
       #vbs-home-{{ section.id }} .vbs-hero-grid{min-height:0}
       #vbs-home-{{ section.id }} .vbs-hero-photo{min-height:300px}
@@ -116,15 +141,13 @@
     <div class="vbs-strip"><span>✓ Built to Last</span><span>•</span><span>✓ Fast Shipping</span><span>•</span><span>✓ Expert Support</span><span>•</span><span>✓ Secure Checkout</span></div>
   </div>
 
-  <div class="vbs-light"><div class="vbs-wrap vbs-split">
-    <div class="vbs-copy"><p class="vbs-kicker">{{ section.settings.benefit_kicker }}</p><h2>{{ section.settings.benefit_title }}</h2><p>{{ section.settings.benefit_text }}</p><a class="vbs-btn" href="{{ section.settings.benefit_link | default: '#vbs-research-' | append: section.id }}">See the Research →</a></div>
-    <div>
-      <div class="vbs-cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <div class="vbs-card"><div class="vbs-media">{% if section.settings.benefit_image_one != blank %}{{ section.settings.benefit_image_one | image_url: width: 700 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Barbell back squat image</div>{% endif %}</div><div class="vbs-card-copy"><h3>Barbell Back Squat</h3></div></div>
-        <div class="vbs-card"><div class="vbs-media">{% if section.settings.benefit_image_two != blank %}{{ section.settings.benefit_image_two | image_url: width: 700 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Belt squat image</div>{% endif %}</div><div class="vbs-card-copy"><h3>Belt Squat</h3></div></div>
-      </div>
-      <div class="vbs-statgrid" id="vbs-research-{{ section.id }}"><div class="vbs-stat"><strong>{{ section.settings.stat_one }}</strong><b>{{ section.settings.stat_one_label }}</b><small>{{ section.settings.stat_one_note }}</small></div><div class="vbs-stat"><strong>{{ section.settings.stat_two }}</strong><b>{{ section.settings.stat_two_label }}</b><small>{{ section.settings.stat_two_note }}</small></div></div>
-    </div>
+  <div class="vbs-light vbs-benefits"><div class="vbs-wrap vbs-benefit-layout">
+    <div class="vbs-copy"><p class="vbs-kicker">{{ section.settings.benefit_kicker }}</p><h2>{{ section.settings.benefit_title }}</h2><p>{{ section.settings.benefit_text }}</p><a class="vbs-btn" href="{{ section.settings.benefit_link | default: routes.all_products_collection_url }}">See the Research →</a></div>
+    <div class="vbs-benefit-comparison"><div class="vbs-cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="vbs-card"><div class="vbs-media">{% if section.settings.benefit_image_one != blank %}{{ section.settings.benefit_image_one | image_url: width: 700 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Barbell back squat image</div>{% endif %}</div><div class="vbs-card-copy"><h3>Barbell Back Squat</h3></div></div>
+      <div class="vbs-card"><div class="vbs-media">{% if section.settings.benefit_image_two != blank %}{{ section.settings.benefit_image_two | image_url: width: 700 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Belt squat image</div>{% endif %}</div><div class="vbs-card-copy"><h3>Belt Squat</h3></div></div>
+    </div></div>
+    <div class="vbs-statgrid" id="vbs-research-{{ section.id }}"><div class="vbs-stat"><strong>{{ section.settings.stat_one }}</strong><b>{{ section.settings.stat_one_label }}</b><small>{{ section.settings.stat_one_note }}</small></div><div class="vbs-stat"><strong>{{ section.settings.stat_two }}</strong><b>{{ section.settings.stat_two_label }}</b><small>{{ section.settings.stat_two_note }}</small></div></div>
   </div></div>
 
   <div class="vbs-dark"><div class="vbs-wrap vbs-split">
@@ -140,8 +163,8 @@
 
   <div class="vbs-light"><div class="vbs-wrap vbs-feature-grid">
     <div class="vbs-copy"><p class="vbs-kicker">{{ section.settings.vertical_kicker }}</p><h2>{{ section.settings.vertical_title }}</h2><p>{{ section.settings.vertical_text }}</p><a class="vbs-btn" href="{{ section.settings.vertical_link | default: routes.all_products_collection_url }}">Learn More →</a></div>
-    <div class="vbs-media vbs-feature-photo">{% if section.settings.vertical_image != blank %}{{ section.settings.vertical_image | image_url: width: 1200 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Vertical movement product image</div>{% endif %}</div>
-    <div class="vbs-checks"><span>{{ section.settings.check_one }}</span><span>{{ section.settings.check_two }}</span><span>{{ section.settings.check_three }}</span><span>{{ section.settings.check_four }}</span></div>
+    <div class="vbs-feature-visual"><div class="vbs-media vbs-feature-photo">{% if section.settings.vertical_image != blank %}{{ section.settings.vertical_image | image_url: width: 1200 | image_tag: loading: 'lazy' }}{% else %}<div class="vbs-placeholder">Vertical movement product image</div>{% endif %}</div>
+      <div class="vbs-checks"><span>{{ section.settings.check_one }}</span><span>{{ section.settings.check_two }}</span><span>{{ section.settings.check_three }}</span><span>{{ section.settings.check_four }}</span></div></div>
   </div></div>
 
   <div class="vbs-feature-band">
