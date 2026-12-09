@@ -1,0 +1,29 @@
+{% assign accent = section.settings.accent %}
+<section id="vbs-benefits-{{ section.id }}" class="vbs-panel">
+  <div class="vbs-benefits__intro"><p class="vbs-eyebrow">{{ section.settings.eyebrow | escape }}</p><h2>{{ section.settings.heading }}</h2><p>{{ section.settings.text }}</p>{% if section.settings.link != blank %}<a class="vbs-btn" href="{{ section.settings.link }}">{{ section.settings.button | escape }} →</a>{% endif %}</div>
+  <div class="vbs-benefits__cards">
+    {% for block in section.blocks %}<article class="vbs-card" {{ block.shopify_attributes }}>{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% endif %}<div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text }}</p></div></article>{% endfor %}
+  </div>
+  <div class="vbs-stats">{% for block in section.blocks %}{% if block.type == 'stat' %}<div {{ block.shopify_attributes }}><strong>{{ block.settings.value | escape }}</strong><b>{{ block.settings.label | escape }}</b><small>{{ block.settings.note | escape }}</small></div>{% endif %}{% endfor %}</div>
+</section>
+<style>
+#vbs-benefits-{{ section.id }}{background:#f2f2f0;padding:clamp(38px,6vw,80px) max(24px,calc((100vw - 1360px)/2));display:grid;grid-template-columns:.7fr 1.3fr;gap:28px;align-items:center}
+#vbs-benefits-{{ section.id }} .vbs-eyebrow{color:{{ accent }};font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+#vbs-benefits-{{ section.id }} h2{font-size:clamp(30px,3.5vw,48px);line-height:1.05;margin:0}
+#vbs-benefits-{{ section.id }} p{line-height:1.55}
+#vbs-benefits-{{ section.id }} .vbs-benefits__cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+#vbs-benefits-{{ section.id }} .vbs-card{background:#202122;color:white;border-radius:8px;overflow:hidden}
+#vbs-benefits-{{ section.id }} .vbs-card img{width:100%;height:230px;object-fit:cover;display:block}
+#vbs-benefits-{{ section.id }} .vbs-card div{padding:15px}
+#vbs-benefits-{{ section.id }} .vbs-card h3{margin:0;font-size:18px}
+#vbs-benefits-{{ section.id }} .vbs-card p{font-size:13px;color:#ccc}
+#vbs-benefits-{{ section.id }} .vbs-stats{grid-column:1/-1;display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+#vbs-benefits-{{ section.id }} .vbs-stats div{min-width:160px;text-align:center;border-left:2px solid {{ accent }};padding:8px 18px}
+#vbs-benefits-{{ section.id }} .vbs-stats strong{display:block;font-size:36px;color:{{ accent }}}
+#vbs-benefits-{{ section.id }} .vbs-stats b,#vbs-benefits-{{ section.id }} small{display:block}
+#vbs-benefits-{{ section.id }} .vbs-btn{display:inline-block;background:{{ accent }};color:#fff;padding:12px 18px;text-decoration:none;border-radius:5px;font-weight:800}
+@media(max-width:749px){#vbs-benefits-{{ section.id }}{grid-template-columns:1fr;padding:38px 18px}#vbs-benefits-{{ section.id }} .vbs-card img{height:160px}}
+</style>
+{% schema %}
+{"name":"VBS Benefits","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"WHY BELT SQUAT"},{"type":"text","id":"heading","label":"Heading","default":"More strength. Less compromise."},{"type":"textarea","id":"text","label":"Description","default":"A dedicated belt squat platform designed for direct loading, controlled movement and compact storage."},{"type":"url","id":"link","label":"Button link"},{"type":"text","id":"button","label":"Button label","default":"Explore VBS"},{"type":"color","id":"accent","label":"Accent","default":"#e21d2b"}],"blocks":[{"type":"card","name":"Comparison card","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"title","label":"Title","default":"Belt squat"},{"type":"textarea","id":"text","label":"Description"}]},{"type":"stat","name":"Statistic","settings":[{"type":"text","id":"value","label":"Value","default":"650 lb"},{"type":"text","id":"label","label":"Label","default":"Load rating"},{"type":"text","id":"note","label":"Note"}]}],"presets":[{"name":"VBS Benefits","blocks":[{"type":"card"},{"type":"card"},{"type":"stat"},{"type":"stat"}]}]}
+{% endschema %}
