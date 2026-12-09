@@ -1,0 +1,111 @@
+<div class="category-tabss">
+  <div class="page-width">
+    <div class="category-tabs-container">
+      <div class="category-tabs-menu">
+        {% if section.blocks.size > 0 %}
+          {% for block in section.blocks %}
+            <div class="category-tab{% if forloop.first %} active{% endif %}" data-tab="{{ forloop.index0 }}">
+              <div>
+                <span class="tab-label">{{ block.settings.category_name | escape }}</span>
+              </div>
+              <div class="item-tabs-fx">
+                <span class="tab-count">{{ block.settings.item_count }} items</span> <span class="tab-arrow">→</span>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="category-tab active" data-tab="0">Dresses <span>5 items</span></div>
+          <div class="category-tab" data-tab="1">Shoes <span>3 items</span></div>
+        {% endif %}
+      </div>
+
+      <div class="category-tabs-content">
+        {% if section.blocks.size > 0 %}
+          {% for block in section.blocks %}
+            <div class="category-content{% if forloop.first %} active{% endif %}" data-content="{{ forloop.index0 }}">
+              <div class="category-images">
+                {% if block.settings.product_image %}
+                  <img class="category-image productt" src="{{ block.settings.product_image | img_url: 'master' }}">
+                {% endif %}
+                {% if block.settings.model_image %}
+                  <img class="category-image modell" src="{{ block.settings.model_image | img_url: 'master' }}">
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="category-content active" data-content="0">
+            <div class="category-images">
+              <img src="https://via.placeholder.com/200x300?text=Dress" alt="Product">
+              <img src="https://via.placeholder.com/300x400?text=Model" alt="Model">
+            </div>
+          </div>
+          <div class="category-content" data-content="1">
+            <div class="category-images">
+              <img src="https://via.placeholder.com/200x300?text=Shoes" alt="Product">
+              <img src="https://via.placeholder.com/300x400?text=Model" alt="Model">
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const tabs = document.querySelectorAll(".category-tab");
+    const contents = document.querySelectorAll(".category-content");
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        contents.forEach(c => c.classList.remove("active"));
+
+        tab.classList.add("active");
+        contents[index].classList.add("active");
+      });
+    });
+  });
+</script>
+{% schema %}
+{
+  "name": "Category Tabs",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "category_name",
+          "label": "Category Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Product Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "model_image",
+          "label": "Model Image"
+        },
+        {
+          "type": "number",
+          "id": "item_count",
+          "label": "Items Count",
+          "default": 0
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category Tabs",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

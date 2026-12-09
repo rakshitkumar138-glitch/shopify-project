@@ -1,0 +1,206 @@
+{% comment %}theme-check-disable UndefinedObject{% endcomment %}
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+{{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
+{{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
+{{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
+{{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col logo-contact">
+      {% if section.settings.footer_logo != blank %}
+        <img src="{{ section.settings.footer_logo | img_url: '150x' }}" alt="Footer Logo" class="footer-logo">
+      {% endif %}
+      {% if section.settings.address != blank %}
+        <p>{{ section.settings.address }}</p>
+      {% endif %}
+      {% if section.settings.phone != blank %}
+        <p class="footer-phone">{{ section.settings.phone }}</p>
+      {% endif %}
+      {% if section.settings.email != blank %}
+        <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+      {% endif %}
+    </div>
+
+    {% for block in section.blocks %}
+      {% if block.type == 'menu' %}
+        <div class="footer-col">
+          <h4>{{ block.settings.heading }}</h4>
+          <ul>
+            {% assign linklist = linklists[block.settings.menu] %}
+            {% for link in linklist.links %}
+              <li>
+                <a href="{{ link.url }}">{{ link.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    <div class="footer-col newsletter">
+      <h4>{{ section.settings.newsletter_text }}</h4>
+      {% form 'customer', id: 'newsletter' %}
+        <input type="email" name="contact[email]" placeholder="Sign up newsletter" required>
+        <button type="submit"><i class="icon-arrow-up-right"></i></button>
+      {% endform %}
+      <div class="footer-socials">
+        {% if section.settings.facebook_url != blank %}
+          <a href="{{ section.settings.facebook_url }}"><i class="icon-facebook"></i></a>
+        {% endif %}
+        {% if section.settings.instagram_url != blank %}
+          <a href="{{ section.settings.instagram_url }}"><i class="icon-instagram"></i></a>
+        {% endif %}
+        {% if section.settings.twitter_url != blank %}
+          <a href="{{ section.settings.twitter_url }}"><i class="icon-x"></i></a>
+        {% endif %}
+        {% if section.settings.tiktok_url != blank %}
+          <a href="{{ section.settings.tiktok_url }}"><i class="icon-tiktok"></i></a>
+        {% endif %}
+        {% if section.settings.youtube_url != blank %}
+          <a href="{{ section.settings.youtube_url }}"><i class="icon-youtube"></i></a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>{{ section.settings.copyright_text }}</p>
+    <div class="payment-icons">
+      {% if section.settings.payment_1 %}
+        <img src="{{ section.settings.payment_1 | img_url: '100x' }}" alt="">
+      {% endif %}
+      {% if section.settings.payment_2 %}
+        <img src="{{ section.settings.payment_2 | img_url: '100x' }}" alt="">
+      {% endif %}
+      {% if section.settings.payment_3 %}
+        <img src="{{ section.settings.payment_3 | img_url: '100x' }}" alt="">
+      {% endif %}
+      {% if section.settings.payment_4 %}
+        <img src="{{ section.settings.payment_4 | img_url: '100x' }}" alt="">
+      {% endif %}
+      {% if section.settings.payment_5 %}
+        <img src="{{ section.settings.payment_5 | img_url: '100x' }}" alt="">
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "footer_logo",
+      "label": "Footer Logo"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Address",
+      "default": "Dharmshala, Himachal Pradesh"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone Number",
+      "default": "(+91) 7807140819"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "rakshitkumar138@gmail.com"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "label": "Newsletter Heading",
+      "default": "Join Our Newsletter And Get $50 Discount For Your First Order"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "twitter_url",
+      "label": "X (Twitter) URL"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok URL"
+    },
+    {
+      "type": "url",
+      "id": "youtube_url",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "Ss Entry © 2025 Demo Store. All Rights Reserved. Designed by Smartaddons"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_1",
+      "label": "Payment Icon 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_2",
+      "label": "Payment Icon 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_3",
+      "label": "Payment Icon 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_4",
+      "label": "Payment Icon 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_5",
+      "label": "Payment Icon 5"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Footer Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Menu Heading",
+          "default": "Information"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Footer",
+      "category": "Footer"
+    }
+  ]
+}
+{% endschema %}

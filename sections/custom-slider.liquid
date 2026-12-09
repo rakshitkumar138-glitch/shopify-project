@@ -1,0 +1,148 @@
+<div class="custom-slider-wrapper">
+  <div class="custom-slider">
+    {% for block in section.blocks %}
+      <div class="slide{% if forloop.first %} active{% endif %}">
+        <div class="panel left">
+          <img src="{{ block.settings.left_image | image_url: width: 800 }}" alt="Left Image">
+        </div>
+        <div class="panel center">
+          <h4>{{ block.settings.subtitle }}</h4>
+          <h2>{{ block.settings.title }}</h2>
+          <p>{{ block.settings.description }}</p>
+          <a href="{{ block.settings.button_link }}" class="btn">{{ block.settings.button_label }}</a>
+        </div>
+        <div class="panel right">
+          <img src="{{ block.settings.right_image | image_url: width: 800 }}" alt="Right Image">
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Arrows -->
+  <button class="arrow left-arrow" onclick="changeSlide(-1)">&#10094;</button>
+  <button class="arrow right-arrow" onclick="changeSlide(1)">&#10095;</button>
+
+  <div class="slider-nav">
+    {% for block in section.blocks %}
+      <button class="dot{% if forloop.first %} active{% endif %}" onclick="showSlide({{ forloop.index0 }})"></button>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+   let currentSlide = 0;
+  const slides = document.querySelectorAll('.custom-slider .slide');
+  const dots = document.querySelectorAll('.slider-nav .dot');
+  const slider = document.querySelector('.custom-slider');
+
+  function showSlide(index) {
+    if (index < 0) index = slides.length - 1;
+    if (index >= slides.length) index = 0;
+    currentSlide = index;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+      dots[i].classList.toggle('active', i === index);
+    });
+  }
+
+  function changeSlide(direction) {
+    showSlide(currentSlide + direction);
+  }
+
+  // Optional: Auto-play
+  // setInterval(() => changeSlide(1), 5000);
+
+  // --- Mobile swipe functionality ---
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  slider.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  });
+
+  slider.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+  });
+
+  function handleSwipe() {
+    const swipeThreshold = 50; // Minimum swipe distance in px
+    const distance = touchEndX - touchStartX;
+
+    if (Math.abs(distance) > swipeThreshold) {
+      if (distance > 0) {
+        // Swipe Right
+        changeSlide(-1);
+      } else {
+        // Swipe Left
+        changeSlide(1);
+      }
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Custom Slider with Arrows",
+  "settings": [],
+  "max_blocks": 5,
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "left_image",
+          "label": "Left Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "right_image",
+          "label": "Right Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Women's Designer Sweatshirts"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Fashion Trends"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Oversized sweatshirt in cotton-blend fabric with a soft, brushed inside."
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Shop Now"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Slider with Arrows",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

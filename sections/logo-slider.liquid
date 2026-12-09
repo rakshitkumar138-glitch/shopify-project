@@ -1,0 +1,63 @@
+<div class="logo-slider-mn">
+  <div class="page-width">
+    <div class="logo-slider-wrapper">
+      {% if section.settings.section_heading != blank %}
+        <h2>{{ section.settings.section_heading }}</h2>
+      {% endif %}
+      <div class="logo-slider">
+        {% for block in section.blocks %}
+          <div class="logo-slide">
+            {% if block.settings.logo_link != blank %}
+              <a href="{{ block.settings.logo_link }}">
+            {% endif %}
+            {% if block.settings.logo_image != blank %}
+              <img src="{{ block.settings.logo_image | img_url: '200x' }}" alt="Logo">
+            {% endif %}
+            {% if block.settings.logo_link != blank %}
+              </a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Logo Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section Heading",
+      "default": "Our Partners"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo_image",
+          "label": "Logo Image"
+        },
+        {
+          "type": "url",
+          "id": "logo_link",
+          "label": "Logo Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Logo Slider",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

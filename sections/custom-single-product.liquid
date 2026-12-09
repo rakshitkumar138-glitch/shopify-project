@@ -1,0 +1,262 @@
+{% schema %}
+{
+  "name": "Custom Mailer Product",
+  "settings": [],
+  "presets": [
+    { "name": "Custom Mailer Product" }
+  ]
+}
+{% endschema %}
+
+<section class="product-section">
+  <div class="page-width">
+    <div class="product-container">
+      <!-- LEFT: Product Gallery -->
+      <div class="product-gallery">
+        <div class="main-image">
+          <img src="{{ product.featured_image | img_url: '800x' }}" alt="{{ product.title }}">
+        </div>
+        <div class="thumbnails">
+          {% for image in product.images %}
+            <img src="{{ image | img_url: '200x' }}" alt="{{ image.alt | escape }}">
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- RIGHT: Product Info -->
+      <div class="product-info">
+        <div class="breadcrumbs">Shipping Boxes — Custom Mailer Boxes</div>
+        <h1 class="product-title">{{ product.title }}</h1>
+        <div class="product-price">from {{ product.price | money }} / Unit</div>
+        <div class="product-description">
+          {{ product.description }}
+        </div>
+
+        <div class="delivery">🚚 Estimated dispatch 8 business days</div>
+
+        <form method="post" action="/cart/add" enctype="multipart/form-data">
+          <!-- Variant Dropdown -->
+          <label for="variant">Size (LxWxH)</label>
+          <select name="id" id="variant">
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}">{{ variant.title }}</option>
+            {% endfor %}
+          </select>
+
+          <!-- Print Option Buttons -->
+          <label>Print Option</label>
+          <div class="print-options">
+            <input
+              type="radio"
+              id="inside-outside"
+              name="properties[Print Option]"
+              value="Inside and outside"
+              checked
+              hidden
+            >
+            <label class="print-btn active" for="inside-outside">Inside and outside</label>
+
+            <input type="radio" id="inside-only" name="properties[Print Option]" value="Inside Only" hidden>
+            <label class="print-btn" for="inside-only">Inside Only</label>
+
+            <input type="radio" id="outside-only" name="properties[Print Option]" value="Outside Only" hidden>
+            <label class="print-btn" for="outside-only">Outside Only</label>
+          </div>
+
+          <!-- Quantity Dropdown -->
+          <label for="quantity">Quantity</label>
+          <select id="quantity" name="properties[Quantity]">
+            <option>Printed Sample</option>
+          </select>
+
+          <!-- Total -->
+          <div class="total-price">Total: {{ product.price | money }}</div>
+
+          <!-- File Upload -->
+          <label for="artwork-upload">Upload Artwork</label>
+          <input type="file" name="properties[Artwork]" class="upload-input">
+
+          <!-- Buttons -->
+          <div class="product-actions">
+            <button type="submit" class="upload-btn">Upload Artwork</button>
+            <button type="submit" class="add-to-cart-btn">Design Later – Add to Cart</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .product-section {
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    padding: 50px 20px;
+    color: #000;
+  }
+
+  .product-container {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 40px;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .product-gallery {
+    flex: 1 1 500px;
+  }
+
+  .main-image img {
+    width: 100%;
+    border-radius: 6px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .thumbnails {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .thumbnails img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .thumbnails img:hover {
+    border-color: #9c27b0;
+  }
+
+  .product-info {
+    flex: 1 1 460px;
+  }
+
+  .breadcrumbs {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 4px;
+  }
+
+  .product-title {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .product-price {
+    font-size: 20px;
+    font-weight: 600;
+    color: #d0006f;
+    margin-bottom: 20px;
+  }
+
+  .product-description {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .delivery {
+    background: #f7f7f8;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  select,
+  input.upload-input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #f7f7f8;
+    font-size: 15px;
+    margin-bottom: 16px;
+    appearance: none;
+  }
+
+  .print-options {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .print-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #111;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 9999px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .print-btn:hover,
+  .print-btn.active {
+    background: #fbe9f3;
+    border-color: #d0006f;
+    color: #d0006f;
+  }
+
+  .total-price {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .product-actions button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+
+  .upload-btn {
+    background: #f2f2f2;
+    color: #000;
+    margin-bottom: 12px;
+  }
+  .upload-btn:hover {
+    background: #e0e0e0;
+  }
+  .add-to-cart-btn {
+    background: #9c27b0;
+    color: #fff;
+  }
+  .add-to-cart-btn:hover {
+    background: #7b1fa2;
+  }
+
+  @media (max-width: 768px) {
+    .product-container {
+      flex-direction: column;
+    }
+    .print-options {
+      flex-direction: column;
+    }
+  }
+</style>

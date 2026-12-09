@@ -1,0 +1,99 @@
+<section class="hero-countdown-wrapper">
+  <div class="hero-countdown-inner">
+    <div class="hero-text-block">
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.subheading }}</p>
+
+      <div class="countdown-wrapper del-animate-wrapper" id="countdown-timer">
+        <div><span id="days">00</span><small>DAYS</small></div>
+        <div><span id="hours">00</span><small>HOURS</small></div>
+        <div><span id="minutes">00</span><small>MINUTES</small></div>
+        <div><span id="seconds">00</span><small>SECONDS</small></div>
+      </div>
+
+      {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+        <a href="{{ section.settings.button_link }}" class="hero-button">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+
+    {% if section.settings.hero_image != blank %}
+      <div class="hero-image-block">
+        <img src="{{ section.settings.hero_image | img_url: 'master' }}" alt="Hero Image">
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    function updateCountdown() {
+      const end = new Date("{{ section.settings.countdown_date }}").getTime();
+      const now = new Date().getTime();
+      const gap = end - now;
+
+      if (gap < 0) return;
+
+      const days = Math.floor(gap / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((gap % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Hero with Countdown",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Women's Active Hoodies & Sweatshirts"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Here is your chance to upgrade your wardrobe with a variation of styles and fits that are both."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "text",
+      "id": "countdown_date",
+      "label": "Countdown End Date (YYYY-MM-DDTHH:MM:SS)",
+      "default": "2025-12-31T23:59:59"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Get only $15.00"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero with Countdown"
+    }
+  ]
+}
+{% endschema %}

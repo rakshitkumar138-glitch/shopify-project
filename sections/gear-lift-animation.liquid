@@ -1,0 +1,1084 @@
+
+{% comment %}
+  Gear Lift Animation - Dawn Shopify Section
+  Three.js + GLB Animation + Auto Play + Manual Slider
+{% endcomment %}
+
+<section
+  id="gear-lift-{{ section.id }}"
+  class="gear-lift-section"
+  data-model-url="{{ section.settings.model_url | escape }}"
+  data-animation-name="{{ section.settings.animation_name | escape }}"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-loop="{{ section.settings.loop }}"
+  data-speed="{{ section.settings.speed }}"
+  data-show-controls="{{ section.settings.show_controls }}"
+  style="
+    --gear-bg: {{ section.settings.background }};
+    --gear-height-desktop: {{ section.settings.desktop_height }}px;
+    --gear-height-mobile: {{ section.settings.mobile_height }}px;
+  "
+>
+  <div class="gear-lift-container">
+
+    {% if section.settings.heading != blank %}
+      <h2 class="gear-lift-heading">
+        {{ section.settings.heading | escape }}
+      </h2>
+    {% endif %}
+
+    <div class="gear-lift-layout">
+
+      <!-- 3D MODEL VIEWER -->
+      <div class="gear-lift-viewer" data-viewer>
+
+        <div class="gear-loading" data-loading>
+          <div class="gear-spinner"></div>
+          <p>Loading 3D Model...</p>
+        </div>
+
+        <div class="gear-error" data-error hidden>
+          Unable to load 3D model. Please check the GLB URL.
+        </div>
+
+        {% if section.settings.show_badge %}
+          <div class="gear-drag-badge">
+            <span>↔</span> Drag to rotate
+          </div>
+        {% endif %}
+
+      </div>
+
+      <!-- CONTROLS -->
+      {% if section.settings.show_controls %}
+        <div class="gear-controls" data-controls hidden>
+
+          <div class="gear-height-box">
+
+            <div class="gear-height-header">
+              <h3>
+                Height Setting:
+                <span data-height-label>1 of 5</span>
+              </h3>
+
+              <button
+                type="button"
+                class="gear-play-toggle"
+                data-play
+                aria-label="Play or pause animation"
+              >
+                <span></span>
+              </button>
+            </div>
+
+            <input
+              type="range"
+              class="gear-height-slider"
+              data-slider
+              min="0"
+              max="100"
+              value="0"
+              step="0.1"
+              aria-label="Adjust machine height"
+            >
+
+            <div class="gear-slider-info">
+              <span data-suit-info>
+                Suits ~5'4"
+              </span>
+
+              <span class="gear-progress" data-progress>0%</span>
+            </div>
+
+          </div>
+
+          <div class="gear-control-buttons">
+
+            <button
+              type="button"
+              class="gear-action-btn"
+              data-play
+            >
+              Play Animation
+            </button>
+
+            <button
+              type="button"
+              class="gear-action-btn gear-reset-btn"
+              data-reset
+            >
+              ↺ Reset
+            </button>
+
+          </div>
+
+          <div class="gear-time">
+            <span>Animation progress</span>
+            <span data-time>0.00s</span>
+          </div>
+
+          {% if section.settings.show_height_steps %}
+            <div class="gear-height-steps">
+              <button type="button" data-step="0">1</button>
+              <button type="button" data-step="1">2</button>
+              <button type="button" data-step="2">3</button>
+              <button type="button" data-step="3">4</button>
+              <button type="button" data-step="4">5</button>
+            </div>
+          {% endif %}
+
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+<style>
+  #gear-lift-{{ section.id }} {
+    width: 100%;
+    background: var(--gear-bg);
+    padding: 55px 24px;
+    overflow: hidden;
+  }
+
+  #gear-lift-{{ section.id }} * {
+    box-sizing: border-box;
+  }
+
+  #gear-lift-{{ section.id }} .gear-lift-container {
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+
+  #gear-lift-{{ section.id }} .gear-lift-heading {
+    font-size: 32px;
+    font-weight: 600;
+    text-align: center;
+    margin: 0 0 35px;
+    color: #171717;
+  }
+
+  #gear-lift-{{ section.id }} .gear-lift-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: 30px;
+    align-items: stretch;
+  }
+
+  /* VIEWER */
+
+  #gear-lift-{{ section.id }} .gear-lift-viewer {
+    position: relative;
+    width: 100%;
+    height: var(--gear-height-desktop);
+    min-width: 0;
+    background: #f5f5f5;
+    border: 1px solid #e1e5eb;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  #gear-lift-{{ section.id }} .gear-lift-viewer canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  #gear-lift-{{ section.id }} .gear-lift-viewer canvas:active {
+    cursor: grabbing;
+  }
+
+  #gear-lift-{{ section.id }} .gear-loading,
+  #gear-lift-{{ section.id }} .gear-error {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+    color: #333;
+    background: #f5f5f5;
+  }
+
+  #gear-lift-{{ section.id }} .gear-loading[hidden],
+  #gear-lift-{{ section.id }} .gear-error[hidden],
+  #gear-lift-{{ section.id }} .gear-controls[hidden] {
+    display: none !important;
+  }
+
+  #gear-lift-{{ section.id }} .gear-error {
+    color: #e53955;
+  }
+
+  #gear-lift-{{ section.id }} .gear-spinner {
+    width: 35px;
+    height: 35px;
+    border: 3px solid #ddd;
+    border-top-color: #171c2d;
+    border-radius: 50%;
+    animation: gear-spin-{{ section.id }} 0.8s linear infinite;
+  }
+
+  @keyframes gear-spin-{{ section.id }} {
+    to { transform: rotate(360deg); }
+  }
+
+  #gear-lift-{{ section.id }} .gear-drag-badge {
+    position: absolute;
+    z-index: 2;
+    top: 16px;
+    right: 16px;
+    background: #11182c;
+    color: white;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
+  /* CONTROLS */
+
+  #gear-lift-{{ section.id }} .gear-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+  }
+
+  #gear-lift-{{ section.id }} .gear-height-box {
+    background: #fff;
+    border: 1px solid #e2e7ef;
+    border-radius: 15px;
+    padding: 25px 22px;
+  }
+
+  #gear-lift-{{ section.id }} .gear-height-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 27px;
+  }
+
+  #gear-lift-{{ section.id }} .gear-height-header h3 {
+    font-size: 27px;
+    line-height: 1.2;
+    font-weight: 700;
+    margin: 0;
+    color: #111;
+  }
+
+  #gear-lift-{{ section.id }} .gear-play-toggle {
+    width: 65px;
+    height: 27px;
+    border: 1px solid #dce1eb;
+    border-radius: 30px;
+    background: #f0f3f8;
+    padding: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  #gear-lift-{{ section.id }} .gear-play-toggle span {
+    display: block;
+    height: 17px;
+    width: 28px;
+    background: #11182c;
+    border-radius: 20px;
+    transition: transform .25s;
+  }
+
+  #gear-lift-{{ section.id }} .gear-play-toggle.is-playing span {
+    transform: translateX(25px);
+  }
+
+  /* SLIDER */
+
+  #gear-lift-{{ section.id }} .gear-height-slider {
+    display: block;
+    width: 100%;
+    height: 7px;
+    margin: 0;
+    border-radius: 20px;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    background: #d5d9df;
+    accent-color: #11182c;
+  }
+
+  #gear-lift-{{ section.id }} .gear-height-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #11182c;
+    border: 0;
+    cursor: grab;
+  }
+
+  #gear-lift-{{ section.id }} .gear-height-slider::-moz-range-thumb {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #11182c;
+    border: 0;
+    cursor: grab;
+  }
+
+  #gear-lift-{{ section.id }} .gear-slider-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #343b48;
+  }
+
+  #gear-lift-{{ section.id }} .gear-progress {
+    color: #777;
+  }
+
+  /* BUTTONS */
+
+  #gear-lift-{{ section.id }} .gear-control-buttons {
+    display: flex;
+    gap: 12px;
+  }
+
+  #gear-lift-{{ section.id }} .gear-action-btn {
+    flex: 1;
+    padding: 14px 18px;
+    border: 0;
+    border-radius: 9px;
+    background: #11182c;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+
+  #gear-lift-{{ section.id }} .gear-action-btn:hover {
+    opacity: .82;
+  }
+
+  #gear-lift-{{ section.id }} .gear-reset-btn {
+    flex: 0 0 auto;
+    background: #edf0f5;
+    color: #11182c;
+  }
+
+  #gear-lift-{{ section.id }} .gear-time {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #687080;
+  }
+
+  #gear-lift-{{ section.id }} .gear-height-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+
+  #gear-lift-{{ section.id }} .gear-height-steps button {
+    padding: 13px 5px;
+    border: 1px solid #dce2ec;
+    border-radius: 9px;
+    background: #fff;
+    color: #11182c;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #gear-lift-{{ section.id }} .gear-height-steps button.active {
+    background: #11182c;
+    color: #fff;
+    border-color: #11182c;
+  }
+
+  @media (max-width: 900px) {
+    #gear-lift-{{ section.id }} .gear-lift-layout {
+      grid-template-columns: 1fr;
+    }
+
+    #gear-lift-{{ section.id }} .gear-lift-viewer {
+      height: var(--gear-height-mobile);
+    }
+  }
+
+  @media (max-width: 600px) {
+    #gear-lift-{{ section.id }} {
+      padding: 30px 15px;
+    }
+
+    #gear-lift-{{ section.id }} .gear-lift-heading {
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+
+    #gear-lift-{{ section.id }} .gear-height-box {
+      padding: 19px 15px;
+    }
+
+    #gear-lift-{{ section.id }} .gear-height-header h3 {
+      font-size: 21px;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  const root = document.getElementById('gear-lift-{{ section.id }}');
+
+  if (!root || root.dataset.initialized === 'true') return;
+  root.dataset.initialized = 'true';
+
+  let renderer = null;
+  let scene = null;
+  let camera = null;
+  let controls = null;
+  let mixer = null;
+  let action = null;
+  let resizeObserver = null;
+  let raf = null;
+  let disposed = false;
+
+  let duration = 0;
+  let playhead = 0;
+  let direction = 1;
+  let isPlaying = false;
+  let previousTime = 0;
+  let selectedStep = 0;
+
+  const viewer = root.querySelector('[data-viewer]');
+  const loading = root.querySelector('[data-loading]');
+  const error = root.querySelector('[data-error]');
+  const slider = root.querySelector('[data-slider]');
+  const playButtons = root.querySelectorAll('[data-play]');
+  const resetButton = root.querySelector('[data-reset]');
+  const heightLabel = root.querySelector('[data-height-label]');
+  const progressLabel = root.querySelector('[data-progress]');
+  const timeLabel = root.querySelector('[data-time]');
+  const suitInfo = root.querySelector('[data-suit-info]');
+  const stepButtons = root.querySelectorAll('[data-step]');
+
+  const modelURL = root.dataset.modelUrl;
+  const animationName = root.dataset.animationName.trim();
+  const autoplay = root.dataset.autoplay === 'true';
+  const loop = root.dataset.loop === 'true';
+  const speed = Number(root.dataset.speed) || 1;
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector(
+        'script[data-gear-library="' + src + '"]'
+      );
+
+      if (existing) {
+        if (existing.dataset.loaded === 'true') {
+          resolve();
+        } else {
+          existing.addEventListener('load', resolve, { once: true });
+          existing.addEventListener('error', reject, { once: true });
+        }
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = src;
+      script.dataset.gearLibrary = src;
+
+      script.onload = () => {
+        script.dataset.loaded = 'true';
+        resolve();
+      };
+
+      script.onerror = () => reject(
+        new Error('Could not load library: ' + src)
+      );
+
+      document.head.appendChild(script);
+    });
+  }
+
+  function showError(message, err) {
+    console.error('[Gear Lift]', message, err || '');
+
+    if (loading) loading.hidden = true;
+    if (error) {
+      error.hidden = false;
+      error.textContent = message;
+    }
+  }
+
+  function render() {
+    if (renderer && scene && camera && !disposed) {
+      renderer.render(scene, camera);
+    }
+  }
+
+  function updateInterface() {
+    const percent = duration > 0
+      ? Math.min(100, (playhead / duration) * 100)
+      : 0;
+
+    if (slider) slider.value = percent;
+    if (progressLabel) {
+      progressLabel.textContent = Math.round(percent) + '%';
+    }
+
+    if (timeLabel) {
+      timeLabel.textContent = playhead.toFixed(2) + 's';
+    }
+
+    selectedStep = Math.min(
+      4,
+      Math.round(percent / 25)
+    );
+
+    if (heightLabel) {
+      heightLabel.textContent = (selectedStep + 1) + ' of 5';
+    }
+
+    if (suitInfo) {
+      const heights = ["Lowest setting", "Height 2", "Height 3", "Height 4", "Highest setting"];
+      suitInfo.textContent = heights[selectedStep];
+    }
+
+    stepButtons.forEach((button, index) => {
+      button.classList.toggle('active', index === selectedStep);
+    });
+  }
+
+  function stop() {
+    isPlaying = false;
+
+    if (raf !== null) {
+      cancelAnimationFrame(raf);
+      raf = null;
+    }
+
+    playButtons.forEach(button => {
+      button.classList.remove('is-playing');
+      if (!button.classList.contains('gear-play-toggle')) {
+        button.textContent = 'Play Animation';
+      }
+    });
+  }
+
+  function seek(percent) {
+    if (!mixer || !action || !duration) return;
+
+    stop();
+
+    playhead = Math.max(
+      0,
+      Math.min(duration, duration * (Number(percent) / 100))
+    );
+
+    mixer.setTime(Math.min(playhead, duration - 0.00001));
+
+    updateInterface();
+    render();
+  }
+
+  function animate(timestamp) {
+    if (!isPlaying || disposed) return;
+
+    if (!previousTime) previousTime = timestamp;
+
+    const delta = Math.min(
+      (timestamp - previousTime) / 1000,
+      0.05
+    );
+
+    previousTime = timestamp;
+
+    playhead += delta * speed * direction;
+
+    if (playhead >= duration) {
+      playhead = duration;
+
+      if (loop) {
+        direction = -1;
+      } else {
+        mixer.setTime(duration - 0.00001);
+        updateInterface();
+        render();
+        stop();
+        return;
+      }
+    }
+
+    if (playhead <= 0 && direction === -1) {
+      playhead = 0;
+
+      if (loop) {
+        direction = 1;
+      } else {
+        mixer.setTime(0);
+        updateInterface();
+        render();
+        stop();
+        return;
+      }
+    }
+
+    mixer.setTime(Math.min(playhead, duration - 0.00001));
+
+    updateInterface();
+    render();
+
+    raf = requestAnimationFrame(animate);
+  }
+
+  function play() {
+    if (!mixer || !action || !duration) return;
+
+    if (playhead >= duration) {
+      playhead = 0;
+      direction = 1;
+      mixer.setTime(0);
+    }
+
+    action.play();
+    action.paused = false;
+
+    isPlaying = true;
+    previousTime = 0;
+
+    playButtons.forEach(button => {
+      button.classList.add('is-playing');
+      if (!button.classList.contains('gear-play-toggle')) {
+        button.textContent = 'Pause Animation';
+      }
+    });
+
+    raf = requestAnimationFrame(animate);
+  }
+
+  function togglePlay() {
+    if (isPlaying) {
+      stop();
+    } else {
+      play();
+    }
+  }
+
+  function reset() {
+    stop();
+
+    if (!mixer) return;
+
+    playhead = 0;
+    direction = 1;
+
+    mixer.setTime(0);
+
+    if (controls) {
+      controls.reset();
+    }
+
+    updateInterface();
+    render();
+  }
+
+  function setupScene(THREE) {
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color('#f5f5f5');
+
+    camera = new THREE.PerspectiveCamera(
+      40,
+      viewer.clientWidth / viewer.clientHeight,
+      0.01,
+      10000
+    );
+
+    renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true
+    });
+
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, 2)
+    );
+
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1;
+
+    renderer.setSize(
+      viewer.clientWidth,
+      viewer.clientHeight
+    );
+
+    viewer.insertBefore(renderer.domElement, loading);
+
+    // 360 Degree Mouse & Touch Rotation Setup
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = false;
+    controls.enablePan = false;
+    controls.minPolarAngle = 0;
+    controls.maxPolarAngle = Math.PI;
+    controls.addEventListener('change', render);
+
+    const ambient = new THREE.HemisphereLight(
+      0xffffff,
+      0x777777,
+      1.8
+    );
+    scene.add(ambient);
+
+    const mainLight = new THREE.DirectionalLight(
+      0xffffff,
+      2
+    );
+    mainLight.position.set(5, 8, 10);
+    scene.add(mainLight);
+
+    const fillLight = new THREE.DirectionalLight(
+      0xffffff,
+      1
+    );
+    fillLight.position.set(-5, 3, -5);
+    scene.add(fillLight);
+  }
+
+  function frameModel(THREE, model) {
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+
+    const maxSize = Math.max(size.x, size.y, size.z);
+
+    if (!Number.isFinite(maxSize) || maxSize <= 0) {
+      throw new Error('Invalid model dimensions.');
+    }
+
+    const distance = maxSize * 1.8;
+
+    camera.position.set(
+      center.x + maxSize * 0.15,
+      center.y + maxSize * 0.15,
+      center.z + distance
+    );
+
+    camera.lookAt(center);
+
+    camera.near = Math.max(maxSize / 1000, 0.001);
+    camera.far = maxSize * 100;
+    camera.updateProjectionMatrix();
+
+    if (controls) {
+      controls.target.copy(center);
+      controls.minDistance = maxSize * 0.6;
+      controls.maxDistance = maxSize * 4;
+      controls.update();
+      controls.saveState();
+    }
+  }
+
+  async function init() {
+    if (!modelURL) {
+      showError('Please add your GLB model URL in section settings.');
+      return;
+    }
+
+    try {
+      await loadScript(
+        'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'
+      );
+
+      await loadScript(
+        'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js'
+      );
+
+      await loadScript(
+        'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js'
+      );
+
+      if (disposed) return;
+
+      const THREE = window.THREE;
+
+      if (!THREE || !THREE.GLTFLoader || !THREE.OrbitControls) {
+        throw new Error('Three.js, GLTFLoader, or OrbitControls is unavailable.');
+      }
+
+      setupScene(THREE);
+
+      const loader = new THREE.GLTFLoader();
+
+      loader.load(
+        modelURL,
+
+        function (gltf) {
+          if (disposed) return;
+
+          scene.add(gltf.scene);
+
+          frameModel(THREE, gltf.scene);
+
+          if (!gltf.animations || !gltf.animations.length) {
+            loading.hidden = true;
+            render();
+            return;
+          }
+
+          let clip = animationName
+            ? THREE.AnimationClip.findByName(
+                gltf.animations,
+                animationName
+              )
+            : gltf.animations[0];
+
+          if (!clip) {
+            showError(
+              'Animation clip "' + animationName +
+              '" was not found. Check the browser console for available clip names.'
+            );
+            render();
+            return;
+          }
+
+          duration = clip.duration;
+
+          if (!duration || duration <= 0) {
+            showError('The selected animation has an invalid duration.');
+            return;
+          }
+
+          mixer = new THREE.AnimationMixer(gltf.scene);
+          action = mixer.clipAction(clip);
+          action.setLoop(THREE.LoopRepeat, Infinity);
+          action.play();
+          mixer.setTime(0);
+
+          loading.hidden = true;
+
+          const controlsPanel = root.querySelector('[data-controls]');
+          if (controlsPanel) controlsPanel.hidden = false;
+
+          updateInterface();
+          render();
+
+          if (autoplay) play();
+        },
+
+        function (xhr) {
+          if (xhr.total && loading) {
+            const percentage = Math.round(
+              (xhr.loaded / xhr.total) * 100
+            );
+
+            loading.querySelector('p').textContent =
+              'Loading 3D Model... ' + percentage + '%';
+          }
+        },
+
+        function (err) {
+          showError(
+            'Unable to load 3D model. Please check the GLB URL and browser console.',
+            err
+          );
+        }
+      );
+
+      resizeObserver = new ResizeObserver(() => {
+        if (!renderer || !camera || disposed) return;
+
+        const width = viewer.clientWidth;
+        const height = viewer.clientHeight;
+
+        if (!width || !height) return;
+
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(width, height);
+        render();
+      });
+
+      resizeObserver.observe(viewer);
+
+    } catch (err) {
+      showError(
+        '3D viewer initialization failed. Check your internet connection and browser console.',
+        err
+      );
+    }
+  }
+
+  if (slider) {
+    slider.addEventListener('input', event => {
+      seek(event.target.value);
+    });
+  }
+
+  playButtons.forEach(button => {
+    button.addEventListener('click', togglePlay);
+  });
+
+  if (resetButton) {
+    resetButton.addEventListener('click', reset);
+  }
+
+  stepButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const index = Number(button.dataset.step);
+      seek(index * 25);
+    });
+  });
+
+  function cleanup(event) {
+    if (
+      event &&
+      event.detail &&
+      event.detail.sectionId &&
+      event.detail.sectionId !== '{{ section.id }}'
+    ) return;
+
+    disposed = true;
+    stop();
+
+    if (resizeObserver) {
+      resizeObserver.disconnect();
+    }
+
+    if (controls) {
+      controls.dispose();
+    }
+
+    if (mixer) {
+      mixer.stopAllAction();
+    }
+
+    if (renderer) {
+      renderer.dispose();
+      renderer.domElement.remove();
+    }
+
+    root.dataset.initialized = 'false';
+
+    document.removeEventListener(
+      'shopify:section:unload',
+      cleanup
+    );
+  }
+
+  document.addEventListener(
+    'shopify:section:unload',
+    cleanup
+  );
+
+  init();
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Gear Lift Animation",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Explore Gear Lift"
+    },
+    {
+      "type": "text",
+      "id": "model_url",
+      "label": "GLB model URL",
+      "info": "Paste the uploaded GLB file URL from Shopify Settings > Files."
+    },
+    {
+      "type": "text",
+      "id": "animation_name",
+      "label": "Animation clip name",
+      "info": "Optional. Leave blank to use the first animation clip in the GLB."
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable automatic animation",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop animation forward and backward",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Animation speed",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "show_controls",
+      "label": "Show animation controls",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_height_steps",
+      "label": "Show five height buttons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show drag to rotate badge",
+      "default": true
+    },
+    {
+      "type": "range",
+
+      "id": "desktop_height",
+      "label": "Desktop viewer height",
+      "min": 300,
+      "max": 900,
+      "step": 50,
+      "default": 550
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Mobile viewer height",
+      "min": 250,
+      "max": 650,
+      "step": 50,
+      "default": 400
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background",
+      "default": "#FFFFFF"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gear Lift Animation"
+    }
+  ]
+}
+{% endschema %}

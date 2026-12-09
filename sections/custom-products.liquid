@@ -1,0 +1,170 @@
+<!-- Add this script before closing body tag or in your layout -->
+
+<div class="product-tabs-cus">
+  <div class="page-width">
+    <div class="product-tabs-wrapper">
+      <div class="product-tabs-nav">
+        {% for block in section.blocks %}
+          <button class="tab-btn {% if forloop.first %}active{% endif %}" data-tab="tab-{{ forloop.index0 }}">
+            {{ block.settings.tab_title }}
+          </button>
+        {% endfor %}
+      </div>
+
+      {% for block in section.blocks %}
+        {% assign collection = collections[block.settings.collection] %}
+        <div class="tab-content {% if forloop.first %}active{% endif %}" id="tab-{{ forloop.index0 }}">
+          <div class="product-grid grid-ptwo" style="padding: 0 20px;">
+            {% for product in collection.products %}
+              <div
+                class="product-card"
+                data-product-id="{{ product.id }}"
+                data-variants="{{ product.variants | json | escape }}"
+                {% for option in product.options_with_values %}
+                  data-option{{ forloop.index0 }}="{{ option.name }}"
+                {% endfor %}
+              >
+                <a href="{{ product.url }}" class="product-image-hover" style="position: relative; display: block;">
+                  {% if product.compare_at_price > product.price %}
+                    <span class="sale-home-pro">Sale</span>
+                  {% endif %}
+
+                  <!-- Icons on hover -->
+                  <div class="product-icons">
+                    <button
+                      class="wishlist-btn product-icon-btn two-1"
+                      data-product-handle="{{ product.handle }}"
+                      aria-label="Add to Wishlist"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <!-- Example Heart Icon -->
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                      </svg>
+                    </button>
+                    <button class="product-icon-btn two-2" title="Compare">📊</button>
+                    <button class="product-icon-btn three-3" title="Quick View">👁️</button>
+                  </div>
+
+                  {% assign first_image = product.images[0] %}
+                  {% assign second_image = product.images[1] %}
+                  {% if first_image %}
+                    <img
+                      src="{{ first_image | image_url: width: 600 }}"
+                      alt="{{ product.title }}"
+                      class="primary-image"
+                      style="width: 100%; position: absolute; top: 0; left: 0; transition: opacity 0.3s;"
+                    >
+                  {% endif %}
+                  {% if second_image %}
+                    <img
+                      src="{{ second_image | image_url: width: 600 }}"
+                      alt="{{ product.title }} second image"
+                      class="secondary-image"
+                      style="width: 100%; opacity: 0; position: relative; transition: opacity 0.3s;"
+                    >
+                  {% endif %}
+                </a>
+
+                <div class="product-content-new">
+                  <p>{{ product.title }}</p>
+                  <p>
+                    {% if product.compare_at_price > product.price %}
+                      <s>{{ product.compare_at_price | money }}</s>
+                      <span style="color: red;">{{ product.price | money }}</span>
+                    {% else %}
+                      {{ product.price | money }}
+                    {% endif %}
+                  </p>
+
+                  {%- assign color_option_index = null -%}
+                  {%- assign size_option_index = null -%}
+                  {% for option in product.options_with_values %}
+                    {% if option.name == 'Color' %}
+                      {% assign color_option_index = forloop.index0 %}
+                    {% elsif option.name == 'Size' %}
+                      {% assign size_option_index = forloop.index0 %}
+                    {% endif %}
+                  {% endfor %}
+
+                  {% if color_option_index != null %}
+                    <div class="swatches color-swatches" style="display: flex; gap: 8px; margin-top: 8px;">
+                      {% assign shown_colors = '' %}
+                      {% for variant in product.variants %}
+                        {% assign color = variant.options[color_option_index] %}
+                        {% unless shown_colors contains color %}
+                          {% assign shown_colors = shown_colors | append: color | append: ',' %}
+                          <button
+                            class="swatch-color"
+                            data-color="{{ color }}"
+                            style="width: 20px; height: 20px; border-radius: 50%; background-color: {{ color | handleize }}; border: 1px solid #ccc;"
+                          ></button>
+                        {% endunless %}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+
+                  {% if size_option_index != null %}
+                    <div class="swatches size-swatches" style="display: flex; gap: 6px; margin-top: 8px;">
+                      {% assign shown_sizes = '' %}
+                      {% for variant in product.variants %}
+                        {% assign size = variant.options[size_option_index] %}
+                        {% unless shown_sizes contains size %}
+                          {% assign shown_sizes = shown_sizes | append: size | append: ',' %}
+                          <button
+                            class="swatch-size"
+                            data-size="{{ size }}"
+                            style="padding: 4px 10px; border: 1px solid #ccc; background: white;"
+                          >
+                            {{ size }}
+                          </button>
+                        {% endunless %}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+
+                <a
+                  class="select-options-button"
+                  style="display: inline-block; margin-top: 10px; padding: 10px 20px; background: #2c134b; color: white; text-align: center; text-decoration: none; cursor: pointer;"
+                >
+                  🛒 Select Options
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Product Tabs",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Product Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Title"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Product Tabs",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

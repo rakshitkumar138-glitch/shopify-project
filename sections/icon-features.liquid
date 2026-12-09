@@ -1,0 +1,92 @@
+{% schema %}
+{
+  "name": "Icon Features",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Description",
+          "default": "Feature description text."
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Highlight this block",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Icon Features",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Free Shipping",
+            "text": "Free Shipping for orders over $99"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Money Guarantee",
+            "text": "Within 30 days for an exchange",
+            "highlight": true
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Online Support",
+            "text": "24 hours a day, 7 days a week"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Flexible Payment",
+            "text": "Pay with Multiple Credit Cards"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<div class="icon-features-section">
+  <div class="icon-features-grid">
+    {% for block in section.blocks %}
+      <div class="icon-feature {% if block.settings.highlight %}highlighted{% endif %}">
+        {% if block.settings.icon != blank %}
+          <div class="icon">
+            <img src="{{ block.settings.icon | image_url: width: 64 }}" alt="{{ block.settings.title | escape }}">
+          </div>
+        {% endif %}
+        <div class="content">
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

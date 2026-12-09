@@ -1,0 +1,67 @@
+<div class="scrolling-container" style="overflow: hidden; background-color: {{ section.settings.bg_color }};">
+  <div class="scrolling-marquee">
+    {% assign messages = section.settings.messages | split: ',' %}
+    {% assign dot_separator = section.settings.dots | default: '•' %}
+
+    {% for i in (1..2) %}
+      {% for message in messages %}
+        <div style="display: flex; align-items: center; padding: {{ section.settings.text_padding }}; font-size: {{ section.settings.font_size }}; color: {{ section.settings.text_color }}; white-space: nowrap;">
+          {{ message }}
+        </div>
+        <div style="display: flex; align-items: center; font-size: {{ section.settings.font_size }}; color: {{ section.settings.text_color }};">
+          {{ dot_separator }}
+        </div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Marquee",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "messages",
+      "label": "Marquee Messages (comma-separated)",
+      "default": "Get 10% Off On Selected Items,Limited Time Offer: Fashion Sale You Can’t Resist,Free Shipping And Returns"
+    },
+    {
+      "type": "text",
+      "id": "dots",
+      "label": "Dot Separator",
+      "default": "•"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#d8fce4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "text",
+      "id": "font_size",
+      "label": "Font Size (e.g. 24px)",
+      "default": "24px"
+    },
+    {
+      "type": "text",
+      "id": "text_padding",
+      "label": "Text Padding",
+      "default": "30px 1.5rem"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Marquee",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

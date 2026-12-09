@@ -1,0 +1,124 @@
+{% layout 'theme' %}
+
+<div class="custom-product-page container">
+  <div class="product-content-grid">
+    <!-- Product Image Gallery -->
+    <div class="product-gallery">
+      {% for image in product.images %}
+        <div class="gallery-image">
+          <img src="{{ image | img_url: '1024x1024' }}" alt="{{ product.title }}">
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Product Details -->
+    <div class="product-details">
+      <h1 class="product-title">{{ product.title }}</h1>
+
+      <div class="product-price">From {{ product.price | money }} / Unit</div>
+
+      <div class="product-description">
+        {{ product.description }}
+      </div>
+
+      <form method="post" action="/cart/add">
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+
+        <!-- Estimated Arrival -->
+        <p><strong>Estimated arrival:</strong> Estimated dispatch 8 business days</p>
+
+        <!-- Size Selector -->
+        <label for="size">Size (L×W×H):</label>
+        <select name="properties[Size]" id="size" required>
+          <option value="4 x 6 x 3">4 x 6 x 3"</option>
+          <option value="6 x 9 x 3">6 x 9 x 3"</option>
+          <option value="9 x 12 x 4">9 x 12 x 4"</option>
+        </select>
+
+        <!-- Print Option -->
+        <label>Print Option:</label><br>
+        <label
+          ><input type="radio" name="properties[Print Option]" value="Inside and Outside" checked> Inside and Outside</label
+        ><br>
+        <label><input type="radio" name="properties[Print Option]" value="Inside Only"> Inside Only</label><br>
+        <label><input type="radio" name="properties[Print Option]" value="Outside Only"> Outside Only</label>
+
+        <!-- Quantity -->
+        <label for="quantity">Quantity</label>
+        <input id="quantity" type="number" name="quantity" value="1" min="1" required>
+
+        <!-- Upload Button -->
+        <button type="button" class="upload-artwork-btn">Upload Artwork</button>
+
+        <!-- Submit -->
+        <button type="submit" class="add-to-cart-btn">Design Later - Add to Cart</button>
+      </form>
+
+      <p><strong>Total (excl. VAT):</strong> {{ product.price | money }}</p>
+      <small>Free standard shipping & proofing available on all orders</small>
+    </div>
+  </div>
+</div>
+
+<style>
+  .custom-product-page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 20px;
+    font-family: sans-serif;
+  }
+  .product-content-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  .product-gallery {
+    flex: 1;
+    min-width: 300px;
+  }
+  .gallery-image img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .product-details {
+    flex: 1;
+    min-width: 300px;
+  }
+  .product-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+  .product-price {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #cc0088;
+  }
+  form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+  select, input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+  }
+  .upload-artwork-btn, .add-to-cart-btn {
+    padding: 15px 25px;
+    margin-top: 20px;
+    display: inline-block;
+    margin-right: 10px;
+    cursor: pointer;
+    border: none;
+  }
+  .upload-artwork-btn {
+    background: none;
+    border: 2px solid #cc0088;
+    color: #cc0088;
+  }
+  .add-to-cart-btn {
+    background: #cc0088;
+    color: #fff;
+  }
+</style>

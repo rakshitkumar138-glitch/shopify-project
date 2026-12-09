@@ -1,0 +1,69 @@
+<div class="page-width popup-gallery">
+  {% for block in section.blocks %}
+    {% assign img = block.settings.image %}
+    <div class="popup-gallery-item" data-index="{{ forloop.index0 }}">
+      {% if img %}
+        <img src="{{ img | img_url: '800x' }}" alt="Gallery Image">
+      {% endif %}
+      {% if section.settings.instagram_icon %}
+        <div class="instagram-overlay">
+          <img src="{{ section.settings.instagram_icon | img_url: '40x' }}" alt="Instagram" class="instagram-icon">
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+
+<!-- Hidden Popup -->
+<div class="popup-overlay" style="display: none;">
+  <div class="popup-content">
+    <span class="close-popup">&times;</span>
+    <div class="popup-slider">
+      {% for block in section.blocks %}
+        {% assign img = block.settings.image %}
+        {% if img %}
+          <div>
+            <img src="{{ img | img_url: 'master' }}" alt="Gallery Image">
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Popup Gallery Slider",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "instagram_icon",
+      "label": "Instagram Icon"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_block",
+      "name": "Gallery Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Gallery Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Popup Gallery Slider",
+      "category": "Gallery",
+      "blocks": [
+        { "type": "image_block" },
+        { "type": "image_block" },
+        { "type": "image_block" }
+      ]
+    }
+  ]
+}
+{% endschema %}
