@@ -1,11 +1,14 @@
 {
   "sections": {
-    "vbs_home": {
-      "type": "vbs-homepage",
-      "settings": {}
-    }
+    "vbs_hero": {"type":"vbs-hero","settings":{}},
+    "vbs_benefits": {"type":"vbs-benefits","blocks":{"card_1":{"type":"card","settings":{"title":"Traditional barbell squat"}},"card_2":{"type":"card","settings":{"title":"VBS belt squat"}},"stat_1":{"type":"stat","settings":{"value":"650 lb","label":"Conservative max load"}},"stat_2":{"type":"stat","settings":{"value":"25.5 in","label":"Folded depth"}}},"block_order":["card_1","card_2","stat_1","stat_2"],"settings":{}},
+    "vbs_features": {"type":"vbs-features","blocks":{"feature_1":{"type":"feature","settings":{"title":"8-roller trolley"}},"feature_2":{"type":"feature","settings":{"title":"Removable weight horns"}},"feature_3":{"type":"feature","settings":{"title":"Fold-up squat arm"}}},"block_order":["feature_1","feature_2","feature_3"],"settings":{}},
+    "vbs_movement": {"type":"vbs-movement","blocks":{"point_1":{"type":"point","settings":{"item":"Lockable strict vertical movement"}},"point_2":{"type":"point","settings":{"item":"Natural 3D hip articulation"}},"point_3":{"type":"point","settings":{"item":"Direct plate-loaded resistance"}},"point_4":{"type":"point","settings":{"item":"Smooth linear bearing travel"}}},"block_order":["point_1","point_2","point_3","point_4"],"settings":{}},
+    "vbs_details": {"type":"vbs-details","blocks":{"detail_1":{"type":"detail","settings":{"title":"Adjustable handles"}},"detail_2":{"type":"detail","settings":{"title":"Quick-release horns"}},"detail_3":{"type":"detail","settings":{"title":"Fold-up arm"}},"detail_4":{"type":"detail","settings":{"title":"Adjustable footplates"}}},"block_order":["detail_1","detail_2","detail_3","detail_4"],"settings":{}},
+    "vbs_footprint": {"type":"vbs-footprint","blocks":{"dimension_1":{"type":"dimension","settings":{"title":"Stored depth","measure":"25.5 in"}},"dimension_2":{"type":"dimension","settings":{"title":"In-use depth","measure":"43 in"}},"dimension_3":{"type":"dimension","settings":{"title":"Width with handles","measure":"20.5 in"}}},"block_order":["dimension_1","dimension_2","dimension_3"],"settings":{}},
+    "vbs_modes": {"type":"vbs-modes","blocks":{"mode_1":{"type":"mode","settings":{"title":"Locked mode","text":"Strict vertical movement for consistent reps."}},"mode_2":{"type":"mode","settings":{"title":"Unlocked mode","text":"Natural hip articulation with smooth horizontal travel."}}},"block_order":["mode_1","mode_2"],"settings":{}},
+    "vbs_mounting": {"type":"vbs-mounting","blocks":{"point_1":{"type":"point","settings":{"point":"Dedicated wall-mounted upright"}},"point_2":{"type":"point","settings":{"point":"12-inch drop-down design"}},"point_3":{"type":"point","settings":{"point":"3x3-inch upright with 1-inch holes"}}},"block_order":["point_1","point_2","point_3"],"settings":{}},
+    "vbs_cta": {"type":"vbs-cta","settings":{}}
   },
-  "order": [
-    "vbs_home"
-  ]
+  "order": ["vbs_hero","vbs_benefits","vbs_features","vbs_movement","vbs_details","vbs_footprint","vbs_modes","vbs_mounting","vbs_cta"]
 }
