@@ -3,9 +3,11 @@
   Assign this section only to product.nautilus-xpload.json.
 {% endcomment %}
 {{ 'nautilus-xpload-configurator.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'nautilus-xpload-configurator.js' | asset_url }}" type="module"></script>
 
 {%- liquid
+  assign product_form_id = 'NautilusProductForm-' | append: section.id
   assign current_variant = product.selected_or_first_available_variant
   assign frame_blocks = section.blocks | where: 'type', 'frame_color'
   assign upholstery_blocks = section.blocks | where: 'type', 'upholstery_color'
@@ -118,7 +120,9 @@
         <p>Rotate the model to inspect your selected finish from every angle.</p>
       </div>
 
-      {% form 'product', product, id: 'NautilusProductForm-' | append: section.id, class: 'nautilus-configurator__form', data-type: 'add-to-cart-form' %}
+      <product-form class="product-form" data-section-id="{{ section.id }}">
+      <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
+      {% form 'product', product, id: product_form_id, class: 'nautilus-configurator__form', data-type: 'add-to-cart-form' %}
         <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
         <input type="hidden" name="properties[Frame Color]" value="{{ section.settings.default_frame }}" data-frame-property>
         <input type="hidden" name="properties[Upholstery Color]" value="{{ section.settings.default_upholstery }}" data-upholstery-property>
@@ -142,6 +146,7 @@
         </button>
         <p class="nautilus-configurator__form-error" data-form-error role="alert" hidden></p>
       {% endform %}
+    </product-form>
       <p class="nautilus-configurator__note">Your selected frame and upholstery finishes are saved with this cart item.</p>
     </div>
   </div>
