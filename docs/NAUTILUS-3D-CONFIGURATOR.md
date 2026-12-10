@@ -16,16 +16,15 @@ The supplied `3D.zip` contains 15 GLBs. The static setup model `press-setup-5ft-
 The setup model's frame and upholstery mesh primitives share the same original GLB material index, but they are separate mesh nodes. The viewer clones the material per target mesh before applying a finish, so frame changes do not recolor the seat/backrest and upholstery changes do not recolor the frame. It retains each material's texture maps. The GLB does not expose a separately named handle/grip mesh; inspect the final render and, if grips are part of a frame mesh such as `PressArms`, split those grip surfaces into their own mesh/material in the 3D authoring tool before release. The current code intentionally does not apply a CSS/image overlay.
 
 ## Activate in Shopify
-1. Upload `3D/press-setup-5ft-02in-web.glb` from the supplied ZIP to **Content > Files** in Shopify.
-2. Copy its direct Shopify CDN URL.
-3. Open the Nautilus product in the theme editor and assign template **product.nautilus-xpload**.
-4. In the Nautilus 3D Configurator section settings, paste the GLB URL.
+1. The supplied Shopify CDN GLB URL is now prefilled in the dedicated product template and section setting.
+2. Open the Nautilus product in the theme editor and assign template **product.nautilus-xpload**.
+3. Confirm the GLB Model URL setting contains the supplied CDN URL.
 5. Check that the frame mesh matches and upholstery mesh matches settings remain:
    - Frame: `frame,pressarms,connectingrods,loadlevers,backrestholerail,backrestsupport,carriagecrosspieces,leftlowersiderod,rightlowersiderod`
    - Upholstery: `seat,backrest`
 6. Configure or remove color blocks to match the actual finishes the merchant offers.
 
-The Shopify Files upload is intentionally not committed to Git: GLB binaries are served from Shopify's CDN, not bundled into the theme repository.
+The GLB binary is served from Shopify's CDN and is intentionally not committed to Git.
 
 ## Important release checks
 - Assign this template only to the Nautilus XPLOAD Presses product; the existing default `product.json` is not changed.
