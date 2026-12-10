@@ -67,7 +67,7 @@
         "eyebrow": "BUILD YOUR MACHINE",
         "model_url": "https://cdn.shopify.com/3d/models/b8b6927ead9d0898/nautilus-xpload-press-setup-5ft-02in.glb",
         "frame_mesh_names": "frame,pressarms,connectingrods,loadlevers,backrestholerail,backrestsupport,slidingseatcarriage,leftlowersiderod,rightlowersiderod",
-        "upholstery_mesh_names": "seat,backrest",
+        "upholstery_mesh_names": "seat",
         "default_frame": "Black",
         "default_upholstery": "Black"
       }
