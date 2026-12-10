@@ -4,6 +4,14 @@
 {% endcomment %}
 {{ 'nautilus-xpload-configurator.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+</script>
 <script src="{{ 'nautilus-xpload-configurator.js' | asset_url }}" type="module"></script>
 
 {%- liquid
