@@ -1,0 +1,208 @@
+{% comment %}
+  Nautilus XPLOAD 3D configurator.
+  Assign this section only to product.nautilus-xpload.json.
+{% endcomment %}
+{{ 'nautilus-xpload-configurator.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'nautilus-xpload-configurator.js' | asset_url }}" type="module"></script>
+
+{%- liquid
+  assign product_form_id = 'NautilusProductForm-' | append: section.id
+  assign current_variant = product.selected_or_first_available_variant
+  assign frame_blocks = section.blocks | where: 'type', 'frame_color'
+  assign upholstery_blocks = section.blocks | where: 'type', 'upholstery_color'
+-%}
+
+<section
+  id="NautilusConfigurator-{{ section.id }}"
+  class="nautilus-configurator page-width"
+  data-nautilus-configurator
+  data-model-url="{{ section.settings.model_url | escape }}"
+  data-currency="{{ cart.currency.iso_code }}"
+  data-frame-meshes="{{ section.settings.frame_mesh_names | escape }}"
+  data-upholstery-meshes="{{ section.settings.upholstery_mesh_names | escape }}"
+  data-initial-frame="{{ section.settings.default_frame | escape }}"
+  data-initial-upholstery="{{ section.settings.default_upholstery | escape }}"
+>
+  <div class="nautilus-configurator__layout">
+    <div class="nautilus-configurator__visual">
+      <div class="nautilus-configurator__viewer" data-viewer>
+        {%- if product.featured_image -%}
+          <img
+            class="nautilus-configurator__fallback"
+            data-fallback
+            src="{{ product.featured_image | image_url: width: 1400 }}"
+            alt="{{ product.featured_image.alt | default: product.title | escape }}"
+            width="1400"
+            height="1100"
+            loading="eager"
+          >
+        {%- endif -%}
+        <canvas class="nautilus-configurator__canvas" data-canvas aria-label="{{ product.title | escape }} interactive 3D model"></canvas>
+        <div class="nautilus-configurator__loading" data-loading>
+          <span class="nautilus-configurator__spinner"></span>
+          <span>Loading 3D machine…</span>
+        </div>
+        <div class="nautilus-configurator__error" data-error hidden>
+          3D preview is unavailable. Please use the product images or try again.
+        </div>
+        <div class="nautilus-configurator__viewer-tools" aria-label="3D viewer controls">
+          <button type="button" data-zoom-in aria-label="Zoom in">+</button>
+          <button type="button" data-zoom-out aria-label="Zoom out">−</button>
+          <button type="button" data-reset aria-label="Reset view">Reset</button>
+          <button type="button" data-fullscreen aria-label="View fullscreen">⛶</button>
+        </div>
+        <div class="nautilus-configurator__drag-hint">Drag to rotate · Scroll or pinch to zoom</div>
+      </div>
+      <div class="nautilus-configurator__live-summary" aria-live="polite">
+        <span class="nautilus-configurator__eyebrow">YOUR CONFIGURATION</span>
+        <strong>{{ product.title | escape }}</strong>
+        <span><i data-frame-summary>{{ section.settings.default_frame }}</i> frame <span aria-hidden="true">·</span> <i data-upholstery-summary>{{ section.settings.default_upholstery }}</i> upholstery</span>
+      </div>
+    </div>
+
+    <div class="nautilus-configurator__details">
+      <div class="nautilus-configurator__intro">
+        {% if section.settings.eyebrow != blank %}<p class="nautilus-configurator__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+        <h1>{{ product.title | escape }}</h1>
+        {% if product.description != blank %}<div class="nautilus-configurator__description rte">{{ product.description }}</div>{% endif %}
+        <div class="nautilus-configurator__price" data-product-price>{{ current_variant.price | money }}</div>
+      </div>
+
+      <div class="nautilus-configurator__options">
+        <fieldset class="nautilus-configurator__option-group">
+          <legend><span>01</span> Frame color <small data-frame-label>{{ section.settings.default_frame }}</small></legend>
+          <div class="nautilus-configurator__swatches">
+            {% for block in frame_blocks %}
+              <button
+                type="button"
+                class="nautilus-configurator__swatch{% if block.settings.label == section.settings.default_frame %} is-selected{% endif %}"
+                data-frame-option
+                data-color-name="{{ block.settings.label | escape }}"
+                data-color="{{ block.settings.color }}"
+                aria-label="{{ block.settings.label | escape }}"
+                aria-pressed="{% if block.settings.label == section.settings.default_frame %}true{% else %}false{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                <span style="--swatch-color: {{ block.settings.color }}"></span>
+                <small>{{ block.settings.label | escape }}</small>
+              </button>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        <fieldset class="nautilus-configurator__option-group">
+          <legend><span>02</span> Upholstery color <small data-upholstery-label>{{ section.settings.default_upholstery }}</small></legend>
+          <div class="nautilus-configurator__swatches">
+            {% for block in upholstery_blocks %}
+              <button
+                type="button"
+                class="nautilus-configurator__swatch{% if block.settings.label == section.settings.default_upholstery %} is-selected{% endif %}"
+                data-upholstery-option
+                data-color-name="{{ block.settings.label | escape }}"
+                data-color="{{ block.settings.color }}"
+                aria-label="{{ block.settings.label | escape }}"
+                aria-pressed="{% if block.settings.label == section.settings.default_upholstery %}true{% else %}false{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                <span style="--swatch-color: {{ block.settings.color }}"></span>
+                <small>{{ block.settings.label | escape }}</small>
+              </button>
+            {% endfor %}
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="nautilus-configurator__configuration">
+        <div>
+          <span class="nautilus-configurator__eyebrow">SELECTED BUILD</span>
+          <strong data-configuration-name>{{ section.settings.default_frame }} / {{ section.settings.default_upholstery }}</strong>
+        </div>
+        <p>Rotate the model to inspect your selected finish from every angle.</p>
+      </div>
+
+      <product-form class="product-form" data-section-id="{{ section.id }}">
+      <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
+      {% form 'product', product, id: product_form_id, class: 'nautilus-configurator__form', data-type: 'add-to-cart-form' %}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+        <input type="hidden" name="properties[Frame Color]" value="{{ section.settings.default_frame }}" data-frame-property>
+        <input type="hidden" name="properties[Upholstery Color]" value="{{ section.settings.default_upholstery }}" data-upholstery-property>
+        {% unless product.has_only_default_variant %}
+          <div class="nautilus-configurator__variant-selects">
+            {% for option in product.options_with_values %}
+              <label for="NautilusOption-{{ section.id }}-{{ forloop.index0 }}">{{ option.name | escape }}</label>
+              <select id="NautilusOption-{{ section.id }}-{{ forloop.index0 }}" data-variant-option data-option-index="{{ forloop.index0 }}" name="options[{{ option.name | escape }}]">
+                {% for value in option.values %}
+                  <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>{{ value | escape }}</option>
+                {% endfor %}
+              </select>
+            {% endfor %}
+          </div>
+        {% endunless %}
+        <label class="nautilus-configurator__quantity-label" for="NautilusQuantity-{{ section.id }}">Quantity</label>
+        <input id="NautilusQuantity-{{ section.id }}" class="nautilus-configurator__quantity" type="number" name="quantity" value="1" min="1">
+        <button class="nautilus-configurator__add button button--primary" type="submit" name="add" {% unless current_variant.available %}disabled{% endunless %}>
+          <span data-add-label>{% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}</span>
+          <span class="loading__spinner hidden" aria-hidden="true"></span>
+        </button>
+        <p class="nautilus-configurator__form-error" data-form-error role="alert" hidden></p>
+      {% endform %}
+    </product-form>
+      <p class="nautilus-configurator__note">Your selected frame and upholstery finishes are saved with this cart item.</p>
+    </div>
+  </div>
+
+  <script type="application/json" data-variants>{{ product.variants | json }}</script>
+  <script type="application/json" data-options>{{ product.options_with_values | json }}</script>
+</section>
+
+{% schema %}
+{
+  "name": "Nautilus 3D Configurator",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "BUILD YOUR MACHINE" },
+    { "type": "text", "id": "model_url", "label": "GLB model URL", "default": "https://cdn.shopify.com/3d/models/b8b6927ead9d0898/nautilus-xpload-press-setup-5ft-02in.glb", "info": "Shopify CDN URL for the Nautilus XPLOAD setup model." },
+    { "type": "text", "id": "frame_mesh_names", "label": "Frame mesh name matches", "default": "frame,pressarms,connectingrods,loadlevers,backrestholerail,backrestsupport,slidingseatcarriage,leftlowersiderod,rightlowersiderod" },
+    { "type": "text", "id": "upholstery_mesh_names", "label": "Upholstery mesh name matches", "default": "seat,backrest" },
+    { "type": "text", "id": "default_frame", "label": "Default frame color", "default": "Black" },
+    { "type": "text", "id": "default_upholstery", "label": "Default upholstery color", "default": "Black" }
+  ],
+  "blocks": [
+    {
+      "type": "frame_color",
+      "name": "Frame color",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Color name", "default": "Black" },
+        { "type": "color", "id": "color", "label": "Swatch color", "default": "#171717" }
+      ]
+    },
+    {
+      "type": "upholstery_color",
+      "name": "Upholstery color",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Color name", "default": "Black" },
+        { "type": "color", "id": "color", "label": "Swatch color", "default": "#171717" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Nautilus 3D Configurator",
+      "blocks": [
+        { "type": "frame_color", "settings": { "label": "Black", "color": "#171717" } },
+        { "type": "frame_color", "settings": { "label": "Matte Black", "color": "#303030" } },
+        { "type": "frame_color", "settings": { "label": "White", "color": "#E7E7E7" } },
+        { "type": "frame_color", "settings": { "label": "Red", "color": "#B51F32" } },
+        { "type": "frame_color", "settings": { "label": "Blue", "color": "#174B8C" } },
+        { "type": "frame_color", "settings": { "label": "Silver", "color": "#A8ADB2" } },
+        { "type": "frame_color", "settings": { "label": "Yellow", "color": "#E4B32B" } },
+        { "type": "upholstery_color", "settings": { "label": "Black", "color": "#171717" } },
+        { "type": "upholstery_color", "settings": { "label": "Red", "color": "#9F1D2D" } },
+        { "type": "upholstery_color", "settings": { "label": "Grey", "color": "#777777" } },
+        { "type": "upholstery_color", "settings": { "label": "Blue", "color": "#244D79" } },
+        { "type": "upholstery_color", "settings": { "label": "Brown", "color": "#684733" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
