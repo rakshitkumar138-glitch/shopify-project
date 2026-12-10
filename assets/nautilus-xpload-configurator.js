@@ -129,6 +129,9 @@ class NautilusConfigurator {
       this.model.position.sub(center);
       this.model.position.y += size.y / 2;
       this.scene.add(this.model);
+      if (!this.frameTargets.length || !this.upholsteryTargets.length) {
+        console.warn('[Nautilus 3D] Material targets not found. Frame:', this.frameTargets.length, 'Upholstery:', this.upholsteryTargets.length);
+      }
       const maxDimension = Math.max(size.x, size.y, size.z);
       this.camera.position.set(maxDimension * 1.7, maxDimension * 0.95, maxDimension * 1.9);
       this.controls.target.set(0, 0, 0);
@@ -153,15 +156,16 @@ class NautilusConfigurator {
   applyColor(objects, hex) {
     objects.forEach(object => {
       if (!object.userData.nautilusOriginalMaterials) {
-        const original = Array.isArray(object.material) ? object.material : [object.material];
+        const wasArray = Array.isArray(object.material);
+        const original = wasArray ? object.material : [object.material];
         object.userData.nautilusOriginalMaterials = original;
-        object.material = original.map(material => {
+        const clones = original.map(material => {
           const clone = material.clone();
           clone.color = material.color.clone().multiply(new THREE.Color(hex));
           clone.needsUpdate = true;
           return clone;
         });
-        if (!Array.isArray(object.material)) object.material = object.material[0];
+        object.material = wasArray ? clones : clones[0];
       } else {
         const mats = Array.isArray(object.material) ? object.material : [object.material];
         mats.forEach((material, index) => {
