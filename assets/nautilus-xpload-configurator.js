@@ -214,7 +214,7 @@ class NautilusConfigurator {
     const addButton = form.querySelector('[type="submit"]');
     const addLabel = form.querySelector('[data-add-label]');
     const formatMoney = cents => {
-      const currency = window.Shopify?.currency?.active || '{{ cart.currency.iso_code }}';
+      const currency = window.Shopify?.currency?.active || this.root.dataset.currency || 'USD';
       try { return new Intl.NumberFormat(document.documentElement.lang || 'en', { style: 'currency', currency }).format(cents / 100); }
       catch { return (cents / 100).toFixed(2); }
     };
