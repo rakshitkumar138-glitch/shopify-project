@@ -2,7 +2,9 @@
   "sections": {
     "main": {
       "type": "nautilus-xpload-configurator",
-      "settings": {},
+      "settings": {
+        "model_url": "https://cdn.shopify.com/3d/models/b8b6927ead9d0898/nautilus-xpload-press-setup-5ft-02in.glb"
+      },
       "blocks": {},
       "block_order": []
     },
