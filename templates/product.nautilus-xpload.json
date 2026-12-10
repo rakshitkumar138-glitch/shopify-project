@@ -1,12 +1,76 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "nautilus-xpload-configurator",
-      "settings": {
-        "model_url": "https://cdn.shopify.com/3d/models/b8b6927ead9d0898/nautilus-xpload-press-setup-5ft-02in.glb"
+      "blocks": {
+        "frame_color_mUN94V": {
+          "type": "frame_color",
+          "settings": {
+            "label": "Black",
+            "color": "#171717"
+          }
+        },
+        "frame_color_aC6X3R": {
+          "type": "frame_color",
+          "settings": {
+            "label": "Green",
+            "color": "#1CCF46"
+          }
+        },
+        "frame_color_eERaqJ": {
+          "type": "frame_color",
+          "settings": {
+            "label": "Red",
+            "color": "#D71616"
+          }
+        },
+        "upholstery_color_6xndGB": {
+          "type": "upholstery_color",
+          "settings": {
+            "label": "Black",
+            "color": "#171717"
+          }
+        },
+        "upholstery_color_7xq9Ua": {
+          "type": "upholstery_color",
+          "settings": {
+            "label": "Green",
+            "color": "#1CCF46"
+          }
+        },
+        "upholstery_color_XfUXE9": {
+          "type": "upholstery_color",
+          "settings": {
+            "label": "Red",
+            "color": "#D71616"
+          }
+        }
       },
-      "blocks": {},
-      "block_order": []
+      "block_order": [
+        "frame_color_mUN94V",
+        "frame_color_aC6X3R",
+        "frame_color_eERaqJ",
+        "upholstery_color_6xndGB",
+        "upholstery_color_7xq9Ua",
+        "upholstery_color_XfUXE9"
+      ],
+      "settings": {
+        "eyebrow": "BUILD YOUR MACHINE",
+        "model_url": "https://cdn.shopify.com/3d/models/b8b6927ead9d0898/nautilus-xpload-press-setup-5ft-02in.glb",
+        "frame_mesh_names": "frame,pressarms,connectingrods,loadlevers,backrestholerail,backrestsupport,slidingseatcarriage,leftlowersiderod,rightlowersiderod",
+        "upholstery_mesh_names": "seat,backrest",
+        "default_frame": "Black",
+        "default_upholstery": "Black"
+      }
     },
     "related-products": {
       "type": "related-products",
